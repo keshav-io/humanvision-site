@@ -60,23 +60,6 @@ export function initLogoAnimations() {
   if (skipBtn) skipBtn.addEventListener('click', () => { if (tl) tl.kill(); intro.classList.add('is-done'); });
   if (intro) intro.addEventListener('click', (e) => { if (e.target === intro) { if (tl) tl.kill(); intro.classList.add('is-done'); } });
   if (replayBtn) replayBtn.addEventListener('click', (e) => { e.preventDefault(); playIntro(); });
-
-  const navEye = document.querySelector('.nav-eye');
-  if (navEye) {
-    let rafPending = false;
-    let nx = 0, ny = 0;
-    window.addEventListener('pointermove', (e) => {
-      nx = (e.clientX / window.innerWidth - 0.5) * 4;
-      ny = (e.clientY / window.innerHeight - 0.5) * 2.5;
-      if (!rafPending) {
-        rafPending = true;
-        requestAnimationFrame(() => {
-          navEye.style.transform = `translate(${nx.toFixed(1)}px, ${ny.toFixed(1)}px)`;
-          rafPending = false;
-        });
-      }
-    }, { passive: true });
-  }
 }
 
 // ==================== SHARED DRAWING HELPERS ====================

@@ -35,13 +35,8 @@
 <header>
   <div class="wrap nav">
     <div class="nav-brand">
-      <a href="#top" class="logo-anim-wrap" aria-label="Human Vision Home">
-        <img src="assets/logo-layer-h.png" alt="" class="nav-h">
-        <img src="assets/logo-layer-v.png" alt="" class="nav-v">
-        <img src="assets/logo-layer-arc.png" alt="" class="nav-arc">
-        <img src="assets/logo-layer-lid.png" alt="" class="nav-lid">
-        <img src="assets/logo-layer-eye.png" alt="" class="nav-eye">
-        <img src="assets/logo-layer-text.png" alt="Human Vision">
+      <a href="#top" class="logo-link-clean" aria-label="Human Vision Home">
+        <img src="assets/logo-full-transparent.png" alt="Human Vision Logo" class="nav-logo-img">
       </a>
       <button type="button" id="replay-logo-btn" class="replay-btn" title="Replay logo animation">↻ <span>Logo FX</span></button>
     </div>
@@ -56,10 +51,15 @@
   </div>
 </header>
 
-<!-- HERO WITH BOLD 3D GLASS RIBBONS BACKDROP -->
-<div class="hero" id="top">
-  <img src="assets/hero-ribbons-3d.jpg" alt="" class="hero-bg-img" aria-hidden="true">
-  <div class="wrap hero-grid">
+<!-- HERO + KPI WRAPPER WITH SEAMLESS 3D GLASS RIBBONS FADE -->
+<div class="hero-band" id="top">
+  <div class="hero-bg-wrap" aria-hidden="true">
+    <img src="assets/hero-ribbons-3d.jpg" alt="" class="hero-bg-img">
+    <div class="hero-bg-fade"></div>
+  </div>
+
+  <div class="hero">
+    <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="pulse-dot"></span>Data annotation for vision AI</span>
       <h1>Accurate labels for <span>security &amp; video AI</span> models</h1>
@@ -97,15 +97,16 @@
       </div>
     </div>
   </div>
-</div>
+  </div>
 
-<!-- COLOR-CODED KPI STRIP -->
-<div class="kpi-strip">
-  <div class="wrap kpi-grid">
-    <div class="kpi-card"><strong>99.6%</strong><span>Target box &amp; QA precision</span></div>
-    <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → QA</span></div>
-    <div class="kpi-card"><strong>200 Free</strong><span>Sample pilot batch offer</span></div>
-    <div class="kpi-card"><strong>4+ Formats</strong><span>COCO · YOLO · VOC · CSV</span></div>
+  <!-- COLOR-CODED KPI STRIP (Blends smoothly out of hero ribbons) -->
+  <div class="kpi-strip">
+    <div class="wrap kpi-grid">
+      <div class="kpi-card"><strong>99.6%</strong><span>Target box &amp; QA precision</span></div>
+      <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → QA</span></div>
+      <div class="kpi-card"><strong>200 Free</strong><span>Sample pilot batch offer</span></div>
+      <div class="kpi-card"><strong>4+ Formats</strong><span>COCO · YOLO · VOC · CSV</span></div>
+    </div>
   </div>
 </div>
 
