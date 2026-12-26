@@ -29,6 +29,28 @@
     <button type="button" id="intro-skip" class="intro-skip">Skip intro →</button>
   </div>
 
+  <!-- Global multi-color architectural studio background -->
+  <div class="bg-art" aria-hidden="true">
+    <div class="bg-aurora a1"></div>
+    <div class="bg-aurora a2"></div>
+    <div class="bg-aurora a3"></div>
+    <div class="bg-aurora a4"></div>
+    <div class="bg-dot-grid"></div>
+    <svg class="bg-geo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke-width="1">
+        <circle cx="1220" cy="180" r="210" stroke="rgba(0,96,248,0.12)" stroke-dasharray="6 8"/>
+        <circle cx="1220" cy="180" r="320" stroke="rgba(99,102,241,0.09)"/>
+        <circle cx="140" cy="700" r="240" stroke="rgba(16,185,129,0.10)" stroke-dasharray="4 10"/>
+        <path d="M-40 280 L380 40 L900 180 L1500 20" stroke="rgba(14,165,233,0.08)"/>
+        <path d="M-20 820 L480 610 L1020 790 L1480 560" stroke="rgba(124,58,237,0.07)"/>
+        <path d="M260 120 v16 M252 128 h16" stroke="rgba(0,96,248,0.22)"/>
+        <path d="M780 90 v16 M772 98 h16" stroke="rgba(99,102,241,0.22)"/>
+        <path d="M1160 540 v16 M1152 548 h16" stroke="rgba(16,185,129,0.24)"/>
+        <path d="M420 620 v16 M412 628 h16" stroke="rgba(245,158,11,0.24)"/>
+      </g>
+    </svg>
+  </div>
+
   <!-- Global scroll bar, neural mouse/touch canvas, magnetic cursor -->
   <div class="scroll-progress" aria-hidden="true"></div>
   <canvas id="bg-touch-canvas" aria-hidden="true"></canvas>
@@ -61,6 +83,14 @@
 
 <!-- HERO -->
 <div class="hero" id="top">
+  <svg class="hero-ornament" viewBox="0 0 600 600" aria-hidden="true">
+    <g fill="none">
+      <circle cx="300" cy="300" r="260" stroke="rgba(0,96,248,0.14)" stroke-width="1" stroke-dasharray="10 10"/>
+      <circle cx="300" cy="300" r="210" stroke="rgba(99,102,241,0.14)" stroke-width="1.2"/>
+      <circle cx="300" cy="300" r="155" stroke="rgba(14,165,233,0.16)" stroke-width="1" stroke-dasharray="4 6"/>
+      <polygon points="300,30 534,165 534,435 300,570 66,435 66,165" stroke="rgba(0,24,80,0.06)" stroke-width="1"/>
+    </g>
+  </svg>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="pulse-dot"></span>Data annotation for vision AI</span>
@@ -78,7 +108,8 @@
     </div>
 
     <!-- Studio-Grade Interactive 3D Vision AI Viewport -->
-    <div class="stage-shell">
+    <div class="stage-shell" id="hero-stage-shell">
+      <img src="assets/studio-ai-camera.jpg" alt="Human Vision 3D optical AI camera" class="stage-fallback">
       <canvas id="hero-3d-canvas" aria-label="Interactive 3D Vision AI Surveillance Scene"></canvas>
       <div class="hud-overlay">
         <div class="hud-topbar">
@@ -215,7 +246,7 @@
 </section>
 
 <!-- TOOLS -->
-<section class="alt">
+<section class="alt" id="tools-section">
   <div class="wrap split">
     <div class="section-head" style="margin-bottom:0">
       <span class="eyebrow">Tools &amp; formats</span>

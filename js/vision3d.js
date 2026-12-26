@@ -105,29 +105,44 @@ function initMouseAndTouchFX() {
     });
   });
 
-  // Neural Particle + Touch Ripple Canvas
+  // Neural Multi-Color Particle + Reticle + Touch Ripple Canvas (HiDPI stable)
   const bgCanvas = document.getElementById('bg-touch-canvas');
   if (!bgCanvas) return;
   const ctx = bgCanvas.getContext('2d');
+  if (!ctx) return;
   let w = 0, h = 0;
   function resizeBg() {
-    w = bgCanvas.width = window.innerWidth;
-    h = bgCanvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    bgCanvas.width = Math.floor(w * dpr);
+    bgCanvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resizeBg();
   window.addEventListener('resize', resizeBg);
 
-  const nodes = Array.from({ length: 38 }, () => ({
+  const palette = [
+    '0, 96, 248',   // Cobalt blue
+    '14, 165, 233', // Sky cyan
+    '99, 102, 241', // Indigo
+    '16, 185, 129', // Mint teal
+    '245, 158, 11', // Warm amber
+  ];
+
+  const nodes = Array.from({ length: 40 }, (_, idx) => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    vx: (Math.random() - 0.5) * 0.42,
-    vy: (Math.random() - 0.5) * 0.42,
-    r: Math.random() * 1.9 + 1.1,
+    vx: (Math.random() - 0.5) * 0.36,
+    vy: (Math.random() - 0.5) * 0.36,
+    r: Math.random() * 2.1 + 1.3,
+    rgb: palette[idx % palette.length],
+    shape: idx % 5 === 0 ? 'ring' : idx % 7 === 0 ? 'cross' : 'dot',
   }));
   const ripples = [];
   let pointer = { x: -9999, y: -9999, active: false };
   const spawnRipple = (x, y) => {
-    ripples.push({ x, y, r: 4, alpha: 0.35 });
+    ripples.push({ x, y, r: 6, alpha: 0.38, rgb: palette[ripples.length % 4] });
     if (ripples.length > 10) ripples.shift();
   };
 
@@ -142,30 +157,51 @@ function initMouseAndTouchFX() {
     if (t) pointer = { x: t.clientX, y: t.clientY, active: true };
   }, { passive: true });
 
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function renderBg() {
+    requestAnimationFrame(renderBg);
+    if (document.hidden) return;
     ctx.clearRect(0, 0, w, h);
+
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > w) n.vx *= -1;
-      if (n.y < 0 || n.y > h) n.vy *= -1;
+      if (!reduceMotion) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
 
       if (pointer.active) {
         const d = Math.hypot(pointer.x - n.x, pointer.y - n.y);
-        if (d < 165) {
-          ctx.strokeStyle = `rgba(0, 96, 248, ${(1 - d / 165) * 0.2})`;
-          ctx.lineWidth = 1;
+        if (d < 175) {
+          ctx.strokeStyle = `rgba(${n.rgb}, ${(1 - d / 175) * 0.24})`;
+          ctx.lineWidth = 1.1;
           ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = 'rgba(0, 24, 80, 0.14)';
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+
+      if (n.shape === 'ring') {
+        ctx.strokeStyle = `rgba(${n.rgb}, 0.28)`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 3, 0, Math.PI * 2); ctx.stroke();
+      } else if (n.shape === 'cross') {
+        ctx.strokeStyle = `rgba(${n.rgb}, 0.3)`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(n.x - 4, n.y); ctx.lineTo(n.x + 4, n.y);
+        ctx.moveTo(n.x, n.y - 4); ctx.lineTo(n.x, n.y + 4);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(${n.rgb}, 0.28)`;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+      }
 
       for (let j = i + 1; j < nodes.length; j++) {
         const m = nodes[j];
         const d = Math.hypot(n.x - m.x, n.y - m.y);
-        if (d < 125) {
-          ctx.strokeStyle = `rgba(0, 96, 248, ${(1 - d / 125) * 0.07})`;
+        if (d < 130) {
+          ctx.strokeStyle = `rgba(${n.rgb}, ${(1 - d / 130) * 0.08})`;
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
         }
@@ -173,13 +209,12 @@ function initMouseAndTouchFX() {
     }
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
-      rp.r += 3.2; rp.alpha -= 0.012;
+      rp.r += 3.1; rp.alpha -= 0.011;
       if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
-      ctx.strokeStyle = `rgba(0, 96, 248, ${rp.alpha})`;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = `rgba(${rp.rgb}, ${rp.alpha})`;
+      ctx.lineWidth = 1.7;
       ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
     }
-    requestAnimationFrame(renderBg);
   }
   renderBg();
 }
@@ -225,14 +260,33 @@ function initHero3D() {
   const hudLayer = document.getElementById('hud-labels');
   const frameCounter = document.getElementById('hud-frame');
   const modeLabel = document.getElementById('hud-mode-text');
+  const shell = document.getElementById('hero-stage-shell');
   if (!canvas) return;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (err) {
+    if (shell) shell.classList.add('is-fallback');
+    return;
+  }
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (shell) shell.classList.add('is-fallback');
+  });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
+
+  let heroVisible = true;
+  if ('IntersectionObserver' in window && shell) {
+    const heroIo = new IntersectionObserver((entries) => {
+      heroVisible = entries[0]?.isIntersecting ?? true;
+    }, { threshold: 0.02 });
+    heroIo.observe(shell);
+  }
 
   const scene = new THREE.Scene();
 
@@ -582,6 +636,7 @@ function initHero3D() {
 
   function animate() {
     requestAnimationFrame(animate);
+    if (document.hidden || !heroVisible) return;
     const t = clock.getElapsedTime();
 
     // Eye core tracks pointer + aperture blades breathe
@@ -656,10 +711,13 @@ function initHero3D() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initLogoAnimations();
-  initSmoothScrollAndAnimations();
-  initMouseAndTouchFX();
-  initHero3D();
-  initServiceAnimations();
-  initSampleOverlays();
+  const safeRun = (fn) => {
+    try { fn(); } catch (err) { console.error('[HumanVision]', err); }
+  };
+  safeRun(initLogoAnimations);
+  safeRun(initSmoothScrollAndAnimations);
+  safeRun(initMouseAndTouchFX);
+  safeRun(initHero3D);
+  safeRun(initServiceAnimations);
+  safeRun(initSampleOverlays);
 });

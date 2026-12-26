@@ -47,8 +47,20 @@ export function initLogoAnimations() {
       .to({}, { duration: 0.35 });
   }
 
-  // Play once on load (quick 2.4s studio reveal)
-  playIntro();
+  // Play once on load (skip automatically if reduced-motion is preferred)
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    if (intro) intro.classList.add('is-done');
+  } else {
+    playIntro();
+    // Hard safety timeout so slow networks/browsers can never get stuck on intro
+    setTimeout(() => {
+      if (intro && !intro.classList.contains('is-done')) {
+        if (tl) tl.kill();
+        intro.classList.add('is-done');
+      }
+    }, 3400);
+  }
 
   if (skipBtn) {
     skipBtn.addEventListener('click', () => {
@@ -116,6 +128,21 @@ function drawPill(ctx, text, x, y, bg, fg = '#ffffff') {
   ctx.fillText(text, x + 6, y - 5);
 }
 
+// Helper: HiDPI resize only when dimensions actually change (prevents flicker & GC thrashing)
+function syncCanvasSize(canvas, ctx) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = canvas.clientWidth || 320;
+  const ch = canvas.clientHeight || 200;
+  const tw = Math.floor(cw * dpr);
+  const th = Math.floor(ch * dpr);
+  if (canvas.width !== tw || canvas.height !== th) {
+    canvas.width = tw;
+    canvas.height = th;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: cw, h: ch };
+}
+
 // ==================== 2. SIX BESPOKE ANNOTATION SERVICE ANIMATIONS ====================
 export function initServiceAnimations() {
   const setups = [
@@ -131,21 +158,27 @@ export function initServiceAnimations() {
     const c = document.getElementById(id);
     if (!c) return;
     const ctx = c.getContext('2d');
+    if (!ctx) return;
     let t = Math.random() * 4;
     let speed = 1;
+    let isVisible = true;
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.05 });
+      io.observe(c);
+    }
+
     c.parentElement.addEventListener('mouseenter', () => { speed = 1.65; });
     c.parentElement.addEventListener('mouseleave', () => { speed = 1; });
 
     function loop() {
+      requestAnimationFrame(loop);
+      if (document.hidden || !isVisible) return;
+
       t += 0.022 * speed;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = c.clientWidth || 320;
-      const ch = c.clientHeight || 200;
-      if (c.width !== Math.floor(cw * dpr) || c.height !== Math.floor(ch * dpr)) {
-        c.width = Math.floor(cw * dpr);
-        c.height = Math.floor(ch * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const { w: cw, h: ch } = syncCanvasSize(c, ctx);
       ctx.clearRect(0, 0, cw, ch);
 
       // Subtle architectural grid
@@ -159,7 +192,6 @@ export function initServiceAnimations() {
       }
 
       draw(ctx, cw, ch, t);
-      requestAnimationFrame(loop);
     }
     loop();
   });
@@ -454,145 +486,119 @@ export function initSampleOverlays() {
     });
   });
 
-  // Sample 1: Night IR CCTV Parking (pixel-matched to sample-night-ir.jpg!)
-  const s1 = document.getElementById('overlay-sample-1');
-  if (s1) {
-    const ctx = s1.getContext('2d');
+  function observeCanvas(canvas, drawFn) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let t = 0;
-    function drawS1() {
-      t += 0.03;
-      const w = (s1.width = s1.clientWidth * 1.5);
-      const h = (s1.height = s1.clientHeight * 1.5);
-      ctx.clearRect(0, 0, w, h);
-
-      // Subtle animated IR sweep line
-      const sy = ((t * 55) % h);
-      const grad = ctx.createLinearGradient(0, sy - 20, 0, sy + 2);
-      grad.addColorStop(0, 'rgba(14,165,233,0)');
-      grad.addColorStop(1, 'rgba(14,165,233,0.35)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, sy - 20, w, 22);
-
-      // SUV (x: 0.175..0.43, y: 0.42..0.69)
-      const pulse = Math.sin(t * 2.5) * 2;
-      drawCorners(ctx, w * 0.175 - pulse, h * 0.42 - pulse, w * 0.255 + pulse * 2, h * 0.27 + pulse * 2, '#f59e0b', 16, 3);
-      ctx.strokeStyle = 'rgba(245,158,11,0.45)'; ctx.lineWidth = 1.4;
-      ctx.strokeRect(w * 0.175, h * 0.42, w * 0.255, h * 0.27);
-      drawPill(ctx, 'vehicle · 99.6%', w * 0.175, h * 0.415, '#f59e0b', '#111827');
-
-      // Walking Person (x: 0.565..0.625, y: 0.50..0.67)
-      drawCorners(ctx, w * 0.562, h * 0.495, w * 0.068, h * 0.18, '#0ea5e9', 12, 3);
-      drawPill(ctx, 'person · 98.9%', w * 0.54, h * 0.488, '#0ea5e9', '#041428');
-
-      // Occluded Person behind pillar (x: 0.678..0.722, y: 0.32..0.455)
-      ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.4;
-      ctx.strokeRect(w * 0.676, h * 0.32, w * 0.048, h * 0.135);
-      ctx.setLineDash([]);
-      drawPill(ctx, 'occluded · 96.4%', w * 0.64, h * 0.31, '#059669', '#ffffff');
-
-      requestAnimationFrame(drawS1);
+    let visible = true;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.05 });
+      io.observe(canvas);
     }
-    drawS1();
+    function tick() {
+      requestAnimationFrame(tick);
+      if (document.hidden || !visible) return;
+      t += 0.03;
+      const { w, h } = syncCanvasSize(canvas, ctx);
+      ctx.clearRect(0, 0, w, h);
+      drawFn(ctx, w, h, t);
+    }
+    tick();
   }
+
+  // Sample 1: Night IR CCTV Parking (pixel-matched to sample-night-ir.jpg!)
+  observeCanvas(document.getElementById('overlay-sample-1'), (ctx, w, h, t) => {
+    const sy = ((t * 40) % h);
+    const grad = ctx.createLinearGradient(0, sy - 18, 0, sy + 2);
+    grad.addColorStop(0, 'rgba(14,165,233,0)');
+    grad.addColorStop(1, 'rgba(14,165,233,0.34)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, sy - 18, w, 20);
+
+    const pulse = Math.sin(t * 2.5) * 1.5;
+    drawCorners(ctx, w * 0.175 - pulse, h * 0.42 - pulse, w * 0.255 + pulse * 2, h * 0.27 + pulse * 2, '#f59e0b', 12, 2.2);
+    ctx.strokeStyle = 'rgba(245,158,11,0.45)'; ctx.lineWidth = 1.2;
+    ctx.strokeRect(w * 0.175, h * 0.42, w * 0.255, h * 0.27);
+    drawPill(ctx, 'vehicle 99.6%', w * 0.175, h * 0.415, '#f59e0b', '#111827');
+
+    drawCorners(ctx, w * 0.562, h * 0.495, w * 0.068, h * 0.18, '#0ea5e9', 9, 2.2);
+    drawPill(ctx, 'person 98.9%', w * 0.505, h * 0.488, '#0ea5e9', '#041428');
+
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8;
+    ctx.strokeRect(w * 0.676, h * 0.32, w * 0.048, h * 0.135);
+    ctx.setLineDash([]);
+    drawPill(ctx, 'occluded', w * 0.64, h * 0.31, '#059669', '#ffffff');
+  });
 
   // Sample 2: White-Studio Tracking Diorama (pixel-matched to sample-tracking.jpg!)
-  const s2 = document.getElementById('overlay-sample-2');
-  if (s2) {
-    const ctx = s2.getContext('2d');
-    let t = 0;
-    function drawS2() {
-      t += 0.03;
-      const w = (s2.width = s2.clientWidth * 1.5);
-      const h = (s2.height = s2.clientHeight * 1.5);
-      ctx.clearRect(0, 0, w, h);
+  observeCanvas(document.getElementById('overlay-sample-2'), (ctx, w, h, t) => {
+    ctx.strokeStyle = 'rgba(0, 96, 248, 0.72)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.lineDashOffset = -t * 22;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.25, h * 0.41);
+    ctx.lineTo(w * 0.61, h * 0.62);
+    ctx.stroke();
 
-      // Moving trajectory splines along lanes
-      ctx.strokeStyle = 'rgba(0, 96, 248, 0.72)';
-      ctx.lineWidth = 2.4;
-      ctx.setLineDash([7, 5]);
-      ctx.lineDashOffset = -t * 28;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.25, h * 0.41);
-      ctx.lineTo(w * 0.61, h * 0.62);
-      ctx.stroke();
+    ctx.strokeStyle = 'rgba(0, 24, 80, 0.58)';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.28, h * 0.31);
+    ctx.lineTo(w * 0.54, h * 0.47);
+    ctx.stroke();
+    ctx.setLineDash([]);
 
-      ctx.strokeStyle = 'rgba(0, 24, 80, 0.6)';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.28, h * 0.31);
-      ctx.lineTo(w * 0.54, h * 0.47);
-      ctx.stroke();
-      ctx.setLineDash([]);
+    drawCorners(ctx, w * 0.445, h * 0.505, w * 0.123, h * 0.11, '#0060f8', 9, 2.2);
+    drawPill(ctx, 'ID-01', w * 0.435, h * 0.495, '#0060f8');
 
-      // Center blue car (0.445..0.568, 0.505..0.615)
-      drawCorners(ctx, w * 0.445, h * 0.505, w * 0.123, h * 0.11, '#0060f8', 12, 3);
-      drawPill(ctx, 'ID-01 · vehicle', w * 0.44, h * 0.498, '#0060f8');
+    drawCorners(ctx, w * 0.33, h * 0.345, w * 0.11, h * 0.095, '#001850', 8, 2.2);
+    drawPill(ctx, 'ID-02', w * 0.325, h * 0.336, '#001850');
 
-      // Upper-left dark navy car (0.33..0.44, 0.345..0.44)
-      drawCorners(ctx, w * 0.33, h * 0.345, w * 0.11, h * 0.095, '#001850', 11, 2.8);
-      drawPill(ctx, 'ID-02 · vehicle', w * 0.325, h * 0.338, '#001850');
+    drawCorners(ctx, w * 0.59, h * 0.595, w * 0.044, h * 0.095, '#0ea5e9', 7, 2);
+    drawPill(ctx, 'ID-07', w * 0.525, h * 0.725 + 14, '#0ea5e9', '#001850');
 
-      // Crosswalk pedestrians (clean non-overlapping pill offsets)
-      drawCorners(ctx, w * 0.59, h * 0.595, w * 0.044, h * 0.095, '#0ea5e9', 9, 2.5);
-      drawPill(ctx, 'ID-07', w * 0.545, h * 0.695 + 18, '#0ea5e9', '#001850');
-
-      drawCorners(ctx, w * 0.642, h * 0.552, w * 0.046, h * 0.09, '#0ea5e9', 9, 2.5);
-      drawPill(ctx, 'ID-09', w * 0.665, h * 0.542, '#0ea5e9', '#001850');
-
-      requestAnimationFrame(drawS2);
-    }
-    drawS2();
-  }
+    drawCorners(ctx, w * 0.642, h * 0.552, w * 0.046, h * 0.09, '#0ea5e9', 7, 2);
+    drawPill(ctx, 'ID-09', w * 0.678, h * 0.542, '#0ea5e9', '#001850');
+  });
 
   // Sample 3: Isometric Retail Store Segmentation (pixel-matched to sample-retail.jpg!)
-  const s3 = document.getElementById('overlay-sample-3');
-  if (s3) {
-    const ctx = s3.getContext('2d');
-    let t = 0;
-    const polys = [
-      { label: 'checkout', color: '#001850', fill: 'rgba(0,24,80,0.22)', labelOffset: [-6, -6], pts: [[0.435,0.72],[0.54,0.625],[0.655,0.69],[0.58,0.82],[0.47,0.85],[0.435,0.78]] },
-      { label: 'shopper_1', color: '#0060f8', fill: 'rgba(0,96,248,0.28)', labelOffset: [-62, -6], pts: [[0.382,0.34],[0.408,0.34],[0.412,0.445],[0.382,0.445]] },
-      { label: 'shopper_2', color: '#0060f8', fill: 'rgba(0,96,248,0.28)', labelOffset: [-12, 82], pts: [[0.492,0.42],[0.518,0.42],[0.522,0.525],[0.492,0.525]] },
-      { label: 'shopper_3', color: '#0ea5e9', fill: 'rgba(14,165,233,0.28)', labelOffset: [-66, 48], pts: [[0.385,0.485],[0.412,0.485],[0.415,0.58],[0.385,0.58]] },
-      { label: 'shopper_4', color: '#0ea5e9', fill: 'rgba(14,165,233,0.28)', labelOffset: [8, -6], pts: [[0.556,0.365],[0.584,0.365],[0.586,0.46],[0.556,0.46]] },
-    ];
+  const polys = [
+    { label: 'checkout', color: '#001850', fill: 'rgba(0,24,80,0.22)', labelOffset: [-6, -6], pts: [[0.435,0.72],[0.54,0.625],[0.655,0.69],[0.58,0.82],[0.47,0.85],[0.435,0.78]] },
+    { label: 'shopper_1', color: '#0060f8', fill: 'rgba(0,96,248,0.28)', labelOffset: [-58, -4], pts: [[0.382,0.34],[0.408,0.34],[0.412,0.445],[0.382,0.445]] },
+    { label: 'shopper_2', color: '#6366f1', fill: 'rgba(99,102,241,0.28)', labelOffset: [-12, 46], pts: [[0.492,0.42],[0.518,0.42],[0.522,0.525],[0.492,0.525]] },
+    { label: 'shopper_3', color: '#0ea5e9', fill: 'rgba(14,165,233,0.28)', labelOffset: [-62, 34], pts: [[0.385,0.485],[0.412,0.485],[0.415,0.58],[0.385,0.58]] },
+    { label: 'shopper_4', color: '#059669', fill: 'rgba(5,150,105,0.26)', labelOffset: [8, -4], pts: [[0.556,0.365],[0.584,0.365],[0.586,0.46],[0.556,0.46]] },
+  ];
 
-    function drawS3() {
-      t += 0.03;
-      const w = (s3.width = s3.clientWidth * 1.5);
-      const h = (s3.height = s3.clientHeight * 1.5);
-      ctx.clearRect(0, 0, w, h);
-
-      const pulseA = 0.78 + Math.sin(t * 2.4) * 0.22;
-
-      polys.forEach((p, idx) => {
-        ctx.save();
-        ctx.globalAlpha = idx === 0 ? 0.9 : pulseA;
-        ctx.beginPath();
-        p.pts.forEach(([px, py], i) => {
-          i === 0 ? ctx.moveTo(px * w, py * h) : ctx.lineTo(px * w, py * h);
-        });
-        ctx.closePath();
-        ctx.fillStyle = p.fill;
-        ctx.fill();
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = 2.4;
-        ctx.stroke();
-
-        // Vertex nodes
-        p.pts.forEach(([px, py]) => {
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = p.color;
-          ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.arc(px * w, py * h, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        });
-        ctx.restore();
-        const [ox, oy] = p.labelOffset || [-6, -6];
-        drawPill(ctx, p.label, p.pts[0][0] * w + ox, p.pts[0][1] * h + oy, p.color);
+  observeCanvas(document.getElementById('overlay-sample-3'), (ctx, w, h, t) => {
+    const pulseA = 0.78 + Math.sin(t * 2.4) * 0.22;
+    polys.forEach((p, idx) => {
+      ctx.save();
+      ctx.globalAlpha = idx === 0 ? 0.9 : pulseA;
+      ctx.beginPath();
+      p.pts.forEach(([px, py], i) => {
+        i === 0 ? ctx.moveTo(px * w, py * h) : ctx.lineTo(px * w, py * h);
       });
+      ctx.closePath();
+      ctx.fillStyle = p.fill;
+      ctx.fill();
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 1.9;
+      ctx.stroke();
 
-      requestAnimationFrame(drawS3);
-    }
-    drawS3();
-  }
+      p.pts.forEach(([px, py]) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(px * w, py * h, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      ctx.restore();
+      const [ox, oy] = p.labelOffset || [-6, -6];
+      drawPill(ctx, p.label, p.pts[0][0] * w + ox, p.pts[0][1] * h + oy, p.color);
+    });
+  });
 }
