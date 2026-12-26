@@ -25,37 +25,12 @@
       <img src="assets/logo-layer-eye.png" alt="" class="intro-layer intro-eye">
       <img src="assets/logo-layer-text.png" alt="Human Vision" class="intro-layer intro-text">
     </div>
-    <div class="intro-caption">Initializing 3D Vision AI Studio</div>
+    <div class="intro-caption">Launching Vision AI Studio</div>
     <button type="button" id="intro-skip" class="intro-skip">Skip intro →</button>
   </div>
 
-  <!-- Global multi-color architectural studio background -->
-  <div class="bg-art" aria-hidden="true">
-    <div class="bg-aurora a1"></div>
-    <div class="bg-aurora a2"></div>
-    <div class="bg-aurora a3"></div>
-    <div class="bg-aurora a4"></div>
-    <div class="bg-dot-grid"></div>
-    <svg class="bg-geo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <g fill="none" stroke-width="1">
-        <circle cx="1220" cy="180" r="210" stroke="rgba(0,96,248,0.12)" stroke-dasharray="6 8"/>
-        <circle cx="1220" cy="180" r="320" stroke="rgba(99,102,241,0.09)"/>
-        <circle cx="140" cy="700" r="240" stroke="rgba(16,185,129,0.10)" stroke-dasharray="4 10"/>
-        <path d="M-40 280 L380 40 L900 180 L1500 20" stroke="rgba(14,165,233,0.08)"/>
-        <path d="M-20 820 L480 610 L1020 790 L1480 560" stroke="rgba(124,58,237,0.07)"/>
-        <path d="M260 120 v16 M252 128 h16" stroke="rgba(0,96,248,0.22)"/>
-        <path d="M780 90 v16 M772 98 h16" stroke="rgba(99,102,241,0.22)"/>
-        <path d="M1160 540 v16 M1152 548 h16" stroke="rgba(16,185,129,0.24)"/>
-        <path d="M420 620 v16 M412 628 h16" stroke="rgba(245,158,11,0.24)"/>
-      </g>
-    </svg>
-  </div>
-
-  <!-- Global scroll bar, neural mouse/touch canvas, magnetic cursor -->
+  <!-- GPU-cheap scroll progress bar -->
   <div class="scroll-progress" aria-hidden="true"></div>
-  <canvas id="bg-touch-canvas" aria-hidden="true"></canvas>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
@@ -73,7 +48,7 @@
     <ul>
       <li><a href="#services">Annotations</a></li>
       <li><a href="#optics">3D Optics</a></li>
-      <li><a href="#process">QA Process</a></li>
+      <li><a href="#process">QA Pipeline</a></li>
       <li><a href="#samples">3D Samples</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -81,16 +56,9 @@
   </div>
 </header>
 
-<!-- HERO -->
+<!-- HERO WITH BOLD 3D GLASS RIBBONS BACKDROP -->
 <div class="hero" id="top">
-  <svg class="hero-ornament" viewBox="0 0 600 600" aria-hidden="true">
-    <g fill="none">
-      <circle cx="300" cy="300" r="260" stroke="rgba(0,96,248,0.14)" stroke-width="1" stroke-dasharray="10 10"/>
-      <circle cx="300" cy="300" r="210" stroke="rgba(99,102,241,0.14)" stroke-width="1.2"/>
-      <circle cx="300" cy="300" r="155" stroke="rgba(14,165,233,0.16)" stroke-width="1" stroke-dasharray="4 6"/>
-      <polygon points="300,30 534,165 534,435 300,570 66,435 66,165" stroke="rgba(0,24,80,0.06)" stroke-width="1"/>
-    </g>
-  </svg>
+  <img src="assets/hero-ribbons-3d.jpg" alt="" class="hero-bg-img" aria-hidden="true">
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="pulse-dot"></span>Data annotation for vision AI</span>
@@ -107,7 +75,7 @@
       </div>
     </div>
 
-    <!-- Studio-Grade Interactive 3D Vision AI Viewport -->
+    <!-- Lightweight 60FPS Interactive 3D Vision AI Viewport -->
     <div class="stage-shell" id="hero-stage-shell">
       <img src="assets/studio-ai-camera.jpg" alt="Human Vision 3D optical AI camera" class="stage-fallback">
       <canvas id="hero-3d-canvas" aria-label="Interactive 3D Vision AI Surveillance Scene"></canvas>
@@ -131,81 +99,55 @@
   </div>
 </div>
 
-<!-- SERVICES: ALL 6 WITH LIVE BESPOKE ANNOTATION ANIMATIONS -->
+<!-- COLOR-CODED KPI STRIP -->
+<div class="kpi-strip">
+  <div class="wrap kpi-grid">
+    <div class="kpi-card"><strong>99.6%</strong><span>Target box &amp; QA precision</span></div>
+    <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → QA</span></div>
+    <div class="kpi-card"><strong>200 Free</strong><span>Sample pilot batch offer</span></div>
+    <div class="kpi-card"><strong>4+ Formats</strong><span>COCO · YOLO · VOC · CSV</span></div>
+  </div>
+</div>
+
+<!-- SERVICES: ALL 6 WITH COLOR-CODED LIVE ANIMATIONS -->
 <section id="services">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Animated Annotation Suite</span>
       <h2>Annotation built for vision AI teams</h2>
-      <p>Every workflow below runs live in our signature pipeline. Hover any card to accelerate its inspection preview.</p>
+      <p>Every workflow below runs live in our smooth 30fps preview engine. Hover any card to accelerate its inspection preview.</p>
     </div>
     <div class="cards">
       <div class="card">
-        <div class="anim-box">
-          <canvas id="svc-anim-bbox"></canvas>
-          <span class="anim-badge">LIVE · BBOX</span>
-        </div>
-        <div class="card-body">
-          <h3>Bounding boxes</h3>
-          <p>Tight, consistent boxes for people, vehicles and objects, including small, distant and partly hidden targets.</p>
-        </div>
+        <div class="anim-box"><canvas id="svc-anim-bbox"></canvas><span class="anim-badge">LIVE · BBOX</span></div>
+        <div class="card-body"><h3>Bounding boxes</h3><p>Tight, consistent boxes for people, vehicles and objects, including small, distant and partly hidden targets.</p></div>
       </div>
       <div class="card">
-        <div class="anim-box">
-          <canvas id="svc-anim-poly"></canvas>
-          <span class="anim-badge">LIVE · MASK</span>
-        </div>
-        <div class="card-body">
-          <h3>Polygons &amp; segmentation</h3>
-          <p>Precise outlines for objects where shape matters, with model-assisted pre-labelling to speed up delivery.</p>
-        </div>
+        <div class="anim-box"><canvas id="svc-anim-poly"></canvas><span class="anim-badge">LIVE · MASK</span></div>
+        <div class="card-body"><h3>Polygons &amp; segmentation</h3><p>Precise outlines for objects where shape matters, with model-assisted pre-labelling to speed up delivery.</p></div>
       </div>
       <div class="card">
-        <div class="anim-box">
-          <canvas id="svc-anim-track"></canvas>
-          <span class="anim-badge">LIVE · TRACK</span>
-        </div>
-        <div class="card-body">
-          <h3>Video object tracking</h3>
-          <p>Consistent object IDs across frames for CCTV and security footage, including through occlusion.</p>
-        </div>
+        <div class="anim-box"><canvas id="svc-anim-track"></canvas><span class="anim-badge">LIVE · TRACK</span></div>
+        <div class="card-body"><h3>Video object tracking</h3><p>Consistent object IDs across frames for CCTV and security footage, including through occlusion.</p></div>
       </div>
       <div class="card">
-        <div class="anim-box">
-          <canvas id="svc-anim-class"></canvas>
-          <span class="anim-badge">LIVE · TAGS</span>
-        </div>
-        <div class="card-body">
-          <h3>Image classification</h3>
-          <p>Scene and frame-level tags such as day/night, weather, camera view and event type.</p>
-        </div>
+        <div class="anim-box"><canvas id="svc-anim-class"></canvas><span class="anim-badge">LIVE · TAGS</span></div>
+        <div class="card-body"><h3>Image classification</h3><p>Scene and frame-level tags such as day/night, weather, camera view and event type.</p></div>
       </div>
       <div class="card">
-        <div class="anim-box">
-          <canvas id="svc-anim-qa"></canvas>
-          <span class="anim-badge">LIVE · QA FIX</span>
-        </div>
-        <div class="card-body">
-          <h3>Label QA &amp; correction</h3>
-          <p>We audit and fix existing datasets, find labelling errors and report on accuracy before you train.</p>
-        </div>
+        <div class="anim-box"><canvas id="svc-anim-qa"></canvas><span class="anim-badge">LIVE · QA FIX</span></div>
+        <div class="card-body"><h3>Label QA &amp; correction</h3><p>We audit and fix existing datasets, find labelling errors and report on accuracy before you train.</p></div>
       </div>
       <div class="card">
-        <div class="anim-box">
-          <canvas id="svc-anim-review"></canvas>
-          <span class="anim-badge">LIVE · REVIEW</span>
-        </div>
-        <div class="card-body">
-          <h3>Detection review</h3>
-          <p>Human review of model detections: true alert, false alarm or missed object, to help reduce false positives.</p>
-        </div>
+        <div class="anim-box"><canvas id="svc-anim-review"></canvas><span class="anim-badge">LIVE · REVIEW</span></div>
+        <div class="card-body"><h3>Detection review</h3><p>Human review of model detections: true alert, false alarm or missed object, to help reduce false positives.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3D OPTICAL HARDWARE SHOWCASE (Generated Studio 3D Render) -->
-<section id="optics" class="alt">
+<!-- HIGH-CONTRAST DEEP-NAVY & COBALT-INDIGO 3D OPTICS BAND -->
+<section id="optics">
   <div class="wrap hardware-showcase">
     <div class="hardware-frame">
       <img src="assets/studio-ai-camera.jpg" alt="Human Vision 3D optical AI camera hardware render">
@@ -214,9 +156,9 @@
       <span class="hw-chip c2">NDA · ZERO RETENTION</span>
     </div>
     <div>
-      <span class="eyebrow">Why Human Vision</span>
+      <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
       <h2>A small, focused team that understands security footage</h2>
-      <p style="color:var(--muted);margin-bottom:24px;">Our background is in running live video monitoring operations. We know what a security model needs to catch, and which edge cases trip it up: night IR, glare, rain, crowds and distant figures.</p>
+      <p class="optics-lead">Our background is in running live video monitoring operations. We know what a security model needs to catch, and which edge cases trip it up: night IR, glare, rain, crowds and distant figures.</p>
       <ul class="why-list">
         <li><span class="num">01</span><div><h4>Domain knowledge</h4><p>Annotators trained on real surveillance and monitoring scenarios, not generic image sets.</p></div></li>
         <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch is reviewed before delivery, with accuracy reported alongside the data.</p></div></li>
@@ -227,14 +169,19 @@
   </div>
 </section>
 
-<!-- PROCESS -->
+<!-- 4-STAGE VISUAL QA PIPELINE WITH 3D GLASS SCULPTURE -->
 <section id="process">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">How we work</span>
       <h2>A clear process with QA built in</h2>
-      <p>From your guideline to a reviewed, ready-to-train export.</p>
+      <p>From your guideline to a reviewed, ready-to-train export across four optical verification stages.</p>
     </div>
+
+    <div class="qa-visual-banner">
+      <img src="assets/qa-pipeline-3d.jpg" alt="3D translucent glass pipeline illustrating four visual QA stages in cobalt, cyan, indigo, and emerald">
+    </div>
+
     <div class="steps">
       <div class="step"><h3>Scope &amp; guideline</h3><p>We review your data and labelling guide, clarify edge cases and agree on classes, formats and timelines.</p></div>
       <div class="step"><h3>Pilot batch</h3><p>We label a sample, measure time per object and accuracy, and share results before full production.</p></div>
@@ -246,7 +193,7 @@
 </section>
 
 <!-- TOOLS -->
-<section class="alt" id="tools-section">
+<section id="tools-section">
   <div class="wrap split">
     <div class="section-head" style="margin-bottom:0">
       <span class="eyebrow">Tools &amp; formats</span>
@@ -288,7 +235,7 @@
 </section>
 
 <!-- GENERATED 3D STUDIO SAMPLES WITH LIVE ANIMATED OVERLAYS -->
-<section class="alt" id="samples">
+<section id="samples">
   <div class="wrap">
     <div class="samples-toolbar">
       <div class="section-head">
@@ -305,47 +252,27 @@
     <div class="samples" id="samples-grid">
       <div class="sample-card">
         <div class="sample-media">
-          <img src="assets/sample-night-ir.jpg" alt="Night CCTV parking lot 3D render with vehicle and occluded person">
+          <img src="assets/sample-night-ir.jpg" alt="Night CCTV parking lot 3D render with vehicle and occluded person" loading="lazy">
           <canvas id="overlay-sample-1" class="sample-overlay"></canvas>
           <span class="sample-tag">IR · BOUNDING BOX</span>
         </div>
-        <div class="sample-meta">
-          <div>
-            <strong>Sample 1</strong>
-            <span>Bounding boxes – night CCTV</span>
-          </div>
-          <span class="sample-acc">99.6% IoU</span>
-        </div>
+        <div class="sample-meta"><div><strong>Sample 1</strong><span>Bounding boxes – night CCTV</span></div><span class="sample-acc">99.6% IoU</span></div>
       </div>
-
       <div class="sample-card">
         <div class="sample-media">
-          <img src="assets/sample-tracking.jpg" alt="Smart parking courtyard 3D diorama in navy and blue with moving vehicles and pedestrians">
+          <img src="assets/sample-tracking.jpg" alt="Smart parking courtyard 3D diorama in navy and blue with moving vehicles and pedestrians" loading="lazy">
           <canvas id="overlay-sample-2" class="sample-overlay"></canvas>
           <span class="sample-tag">TRACKING · ID LOCK</span>
         </div>
-        <div class="sample-meta">
-          <div>
-            <strong>Sample 2</strong>
-            <span>Video tracking – parking lot</span>
-          </div>
-          <span class="sample-acc">ID-LOCKED</span>
-        </div>
+        <div class="sample-meta"><div><strong>Sample 2</strong><span>Video tracking – parking lot</span></div><span class="sample-acc">ID-LOCKED</span></div>
       </div>
-
       <div class="sample-card">
         <div class="sample-media">
-          <img src="assets/sample-retail.jpg" alt="Minimalist white isometric retail store 3D render with shoppers">
+          <img src="assets/sample-retail.jpg" alt="Minimalist white isometric retail store 3D render with shoppers" loading="lazy">
           <canvas id="overlay-sample-3" class="sample-overlay"></canvas>
           <span class="sample-tag">POLYGON · MASK</span>
         </div>
-        <div class="sample-meta">
-          <div>
-            <strong>Sample 3</strong>
-            <span>Polygons – retail scene</span>
-          </div>
-          <span class="sample-acc">PIXEL-TIGHT</span>
-        </div>
+        <div class="sample-meta"><div><strong>Sample 3</strong><span>Polygons – retail scene</span></div><span class="sample-acc">PIXEL-TIGHT</span></div>
       </div>
     </div>
   </div>
@@ -365,7 +292,7 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="alt">
+<section id="contact">
   <div class="wrap contact-grid">
     <div class="contact-info">
       <span class="eyebrow">Contact</span>
@@ -376,7 +303,6 @@
       <div class="contact-line"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Raipur, Chhattisgarh, India</div>
     </div>
 
-    <!-- Netlify Forms -->
     <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
       <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
@@ -406,8 +332,8 @@
 
 <footer>
   <div class="wrap foot">
-    <a href="#top" aria-label="Human Vision">
-      <img src="assets/logo-full-transparent.png" alt="Human Vision Logo" style="height:36px;display:block;">
+    <a href="#top" class="footer-logo-pill" aria-label="Human Vision">
+      <img src="assets/logo-full-transparent.png" alt="Human Vision Logo">
     </a>
     <span>Data annotation for security &amp; video AI · Raipur, India</span>
     <span>© 2026 Human Vision</span>
