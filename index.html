@@ -1,142 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Human Vision | Object Detection Annotation for Security &amp; Video AI</title>
-<meta name="description" content="Human Vision delivers accurate object detection annotation for security, CCTV and retail vision AI, with a reviewed QA process and secure delivery. Based in India.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#0b1630; --navy-2:#13213f; --ink:#1b2437; --muted:#5b6478;
-    --line:#e4e8f0; --bg:#f6f8fb; --white:#ffffff;
-    --accent:#14b8a6; --accent-dark:#0e8f81; --amber:#f59e0b;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-
-  /* Nav */
-  header{position:sticky;top:0;z-index:50;background:rgba(11,22,48,.96);backdrop-filter:blur(8px)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.3px}
-  .logo-mark{width:34px;height:34px;border:2.5px solid var(--accent);border-radius:7px;position:relative}
-  .logo-mark::after{content:"";position:absolute;inset:7px;background:var(--accent);border-radius:50%}
-  .nav ul{display:flex;gap:28px;list-style:none}
-  .nav ul a{color:#c9d2e3;font-size:15px;font-weight:500}
-  .nav ul a:hover{color:#fff}
-  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 22px;border-radius:8px;font-size:15px;transition:background .2s;border:none;cursor:pointer;font-family:inherit}
-  .btn:hover{background:var(--accent-dark)}
-  .btn-ghost{background:transparent;border:1.5px solid #3a4a6b;color:#fff}
-  .btn-ghost:hover{background:#1c2c4f}
-  .nav .btn{padding:9px 18px}
-
-  /* Hero */
-  .hero{background:var(--navy);color:#fff;padding:80px 0 90px;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .eyebrow{display:inline-block;color:var(--accent);font-weight:600;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:18px}
-  .hero h1{font-size:46px;line-height:1.12;font-weight:800;letter-spacing:-1.2px;margin-bottom:20px}
-  .hero h1 span{color:var(--accent)}
-  .hero p.lead{color:#b8c3d9;font-size:18px;margin-bottom:32px;max-width:540px}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-points{display:flex;gap:26px;margin-top:36px;flex-wrap:wrap;color:#9fb0cc;font-size:14px}
-  .hero-points div::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
-  .scene{background:var(--navy-2);border:1px solid #24365e;border-radius:14px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-  .scene-bar{display:flex;justify-content:space-between;font-size:12px;color:#8193b5;margin-bottom:10px;font-family:ui-monospace,Menlo,monospace}
-  .scene svg{width:100%;height:auto;display:block;border-radius:8px}
-
-  /* Sections */
-  section{padding:88px 0}
-  .section-head{max-width:680px;margin-bottom:48px}
-  .section-head .eyebrow{color:var(--accent-dark)}
-  h2{font-size:34px;line-height:1.2;letter-spacing:-.8px;font-weight:800;margin-bottom:14px}
-  .section-head p{color:var(--muted);font-size:17px}
-  .alt{background:var(--bg)}
-
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
-  .card h3{font-size:19px;margin-bottom:8px;letter-spacing:-.2px}
-  .card p{color:var(--muted);font-size:15px}
-  .icon{width:44px;height:44px;border-radius:10px;background:#e6f7f5;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-  .icon svg{width:24px;height:24px;stroke:var(--accent-dark);fill:none;stroke-width:2}
-
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-  .why-list{list-style:none;display:grid;gap:22px}
-  .why-list li{display:flex;gap:16px}
-  .why-list .num{flex:0 0 36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
-  .why-list h4{font-size:17px;margin-bottom:4px}
-  .why-list p{color:var(--muted);font-size:15px}
-
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;position:relative}
-  .step::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--accent);font-size:28px;display:block;margin-bottom:10px;letter-spacing:-1px}
-  .step h3{font-size:17px;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:14.5px}
-  .qa-note{margin-top:26px;background:var(--navy);color:#cfd8ea;border-radius:12px;padding:22px 26px;font-size:15px}
-  .qa-note strong{color:#fff}
-
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
-  .tool-group{margin-bottom:26px}
-  .tool-group h4{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
-
-  .sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .sec-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-  .sec-item svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--accent-dark);fill:none;stroke-width:2;margin-top:2px}
-  .sec-item p{font-size:15px;color:var(--ink)}
-
-  .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .sample{border:2px dashed #c9d1df;border-radius:12px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:20px;background:#fff}
-  .sample strong{color:var(--ink);font-size:15px;margin-bottom:4px}
-
-  .pilot{background:linear-gradient(135deg,var(--navy) 0%,#123a52 100%);color:#fff;border-radius:16px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-  .pilot h2{color:#fff;margin-bottom:8px}
-  .pilot p{color:#c2cde2;max-width:560px}
-
-  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
-  .contact-info p{color:var(--muted);margin-bottom:22px}
-  .contact-line{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-weight:500}
-  .contact-line svg{width:20px;height:20px;stroke:var(--accent-dark);fill:none;stroke-width:2}
-  form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;display:grid;gap:16px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
-  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cfd6e3;border-radius:8px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
-  textarea{min-height:110px;resize:vertical}
-  .hidden{display:none}
-
-  footer{background:var(--navy);color:#8f9cb8;padding:36px 0;font-size:14px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
-  .foot .logo{font-size:17px}
-
-  @media (max-width:900px){
-    .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
-    .cards,.samples{grid-template-columns:1fr 1fr}
-    .steps{grid-template-columns:1fr 1fr}
-    .nav ul{display:none}
-    .hero h1{font-size:36px}
-  }
-  @media (max-width:600px){
-    .cards,.samples,.steps,.sec-grid,.row{grid-template-columns:1fr}
-    section{padding:64px 0}
-    h2{font-size:28px}
-    .pilot{padding:32px}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Vision | 3D Vision AI &amp; Object Detection Annotation</title>
+  <meta name="description" content="Human Vision delivers accurate object detection annotation for security, CCTV and retail vision AI, with a reviewed QA process and secure delivery. Based in India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo"><span class="logo-mark"></span>Human Vision</a>
+    <a href="#top" class="logo-link" aria-label="Human Vision Home">
+      <span class="logo-badge">
+        <img src="assets/human-vision-logo.jpg" alt="Human Vision Logo">
+      </span>
+    </a>
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">QA Process</a></li>
       <li><a href="#security">Security</a></li>
+      <li><a href="#samples">Samples</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a href="#contact" class="btn">Request a pilot</a>
@@ -147,7 +34,7 @@
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Data annotation for vision AI</span>
+      <span class="eyebrow"><span class="pulse-dot"></span>Data annotation for vision AI</span>
       <h1>Accurate labels for <span>security &amp; video AI</span> models</h1>
       <p class="lead">Human Vision delivers object detection annotation for CCTV, security and retail vision AI, with a reviewed QA process and secure delivery.</p>
       <div class="hero-ctas">
@@ -161,45 +48,25 @@
       </div>
     </div>
 
-    <div class="scene" aria-hidden="true">
-      <div class="scene-bar"><span>CAM-04 · Parking lot · Night IR</span><span>frame 01842</span></div>
-      <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#1a2236"/>
-          </linearGradient>
-        </defs>
-        <rect width="480" height="300" fill="url(#g)"/>
-        <!-- ground lines -->
-        <path d="M0 210 L480 170" stroke="#3b4867" stroke-width="2"/>
-        <path d="M60 300 L170 190 M200 300 L250 186 M340 300 L330 180 M470 300 L410 175" stroke="#33405d" stroke-width="2"/>
-        <!-- pole + light -->
-        <rect x="400" y="40" width="6" height="140" fill="#3e4b6b"/>
-        <ellipse cx="403" cy="44" rx="22" ry="7" fill="#56658a"/>
-        <!-- car -->
-        <path d="M70 215 q10-30 45-34 h60 q30 2 45 30 l6 18 h-162 z" fill="#4a5878"/>
-        <circle cx="100" cy="232" r="13" fill="#232c42"/><circle cx="200" cy="232" r="13" fill="#232c42"/>
-        <!-- person 1 -->
-        <circle cx="300" cy="128" r="11" fill="#7d8bab"/>
-        <path d="M288 142 h24 l4 46 h-10 l-3 34 h-7 l-2-34 h-2 l-2 34 h-7 l-3-34 h-10 z" fill="#7d8bab"/>
-        <!-- person 2 small -->
-        <circle cx="372" cy="150" r="6" fill="#6b7898"/>
-        <path d="M366 158 h12 l2 24 h-5 l-1 18 h-4 l-1-18 h-1 l-1 18 h-4 l-1-18 h-5 z" fill="#6b7898"/>
-
-        <!-- annotation boxes -->
-        <rect x="62" y="176" width="176" height="72" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-        <rect x="62" y="160" width="60" height="16" fill="#f59e0b"/>
-        <text x="67" y="172" font-family="monospace" font-size="11" fill="#1b2437" font-weight="700">vehicle</text>
-
-        <rect x="280" y="112" width="42" height="114" fill="none" stroke="#14b8a6" stroke-width="2.5"/>
-        <rect x="280" y="96" width="56" height="16" fill="#14b8a6"/>
-        <text x="285" y="108" font-family="monospace" font-size="11" fill="#06221f" font-weight="700">person</text>
-
-        <rect x="361" y="140" width="23" height="62" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <rect x="361" y="124" width="112" height="16" fill="#14b8a6"/>
-        <text x="365" y="136" font-family="monospace" font-size="11" fill="#06221f" font-weight="700">person · occluded</text>
-      </svg>
-      <div class="scene-bar" style="margin:10px 0 0"><span>3 objects · reviewed ✓</span><span>export: COCO</span></div>
+    <!-- Interactive 3D Vision AI Viewport -->
+    <div class="stage-shell">
+      <canvas id="hero-3d-canvas" aria-label="Interactive 3D Vision AI Surveillance Scene"></canvas>
+      <div class="hud-overlay">
+        <div class="hud-topbar">
+          <span class="hud-status"><span class="pulse-dot"></span><span id="hud-mode-text">MODE: 3D OBJECT DETECTION</span></span>
+          <span id="hud-frame">frame 01842</span>
+        </div>
+        <div id="hud-labels"></div>
+        <div class="hud-controls">
+          <div class="mode-pills" role="group" aria-label="3D Vision Modes">
+            <button type="button" class="mode-btn active" data-mode="detection">Detection</button>
+            <button type="button" class="mode-btn" data-mode="ir">Night IR</button>
+            <button type="button" class="mode-btn" data-mode="segmentation">Mesh</button>
+            <button type="button" class="mode-btn" data-mode="tracking">Tracking</button>
+          </div>
+          <span class="hud-hint">Drag to orbit 3D scene</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -256,10 +123,10 @@
       <p>Our background is in running live video monitoring operations. We know what a security model needs to catch, and which edge cases trip it up: night IR, glare, rain, crowds and distant figures.</p>
     </div>
     <ul class="why-list">
-      <li><span class="num">1</span><div><h4>Domain knowledge</h4><p>Annotators trained on real surveillance and monitoring scenarios, not generic image sets.</p></div></li>
-      <li><span class="num">2</span><div><h4>Quality before speed</h4><p>Every batch is reviewed before delivery, with accuracy reported alongside the data.</p></div></li>
-      <li><span class="num">3</span><div><h4>Fast and responsive</h4><p>Quick replies, quick guideline updates and short pilot turnaround. You talk directly to the founder.</p></div></li>
-      <li><span class="num">4</span><div><h4>Proven delivery</h4><p>Currently delivering object detection annotation for a US-based AI video surveillance company.</p></div></li>
+      <li><span class="num">01</span><div><h4>Domain knowledge</h4><p>Annotators trained on real surveillance and monitoring scenarios, not generic image sets.</p></div></li>
+      <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch is reviewed before delivery, with accuracy reported alongside the data.</p></div></li>
+      <li><span class="num">03</span><div><h4>Fast and responsive</h4><p>Quick replies, quick guideline updates and short pilot turnaround. You talk directly to the founder.</p></div></li>
+      <li><span class="num">04</span><div><h4>Proven delivery</h4><p>Currently delivering object detection annotation for a US-based AI video surveillance company.</p></div></li>
     </ul>
   </div>
 </section>
@@ -325,18 +192,44 @@
 </section>
 
 <!-- SAMPLES -->
-<section class="alt">
+<section class="alt" id="samples">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Sample work</span>
       <h2>See the quality for yourself</h2>
-      <p>Examples on public datasets. Ask us for a pilot on your own data.</p>
+      <p>Interactive annotation previews. Ask us for a pilot on your own data.</p>
     </div>
     <div class="samples">
-      <!-- Replace each placeholder with: <img src="sample1.jpg" alt="..." style="width:100%;border-radius:12px"> -->
-      <div class="sample"><strong>Sample 1</strong>Bounding boxes – night CCTV</div>
-      <div class="sample"><strong>Sample 2</strong>Video tracking – parking lot</div>
-      <div class="sample"><strong>Sample 3</strong>Polygons – retail scene</div>
+      <div class="sample-card">
+        <div class="sample-canvas-wrap">
+          <canvas id="sample-canvas-1"></canvas>
+          <span class="sample-tag">IR · BOUNDING BOX</span>
+        </div>
+        <div class="sample-meta">
+          <strong>Sample 1</strong>
+          <span>Bounding boxes – night CCTV</span>
+        </div>
+      </div>
+      <div class="sample-card">
+        <div class="sample-canvas-wrap">
+          <canvas id="sample-canvas-2"></canvas>
+          <span class="sample-tag">TRACKING · ID LOCK</span>
+        </div>
+        <div class="sample-meta">
+          <strong>Sample 2</strong>
+          <span>Video tracking – parking lot</span>
+        </div>
+      </div>
+      <div class="sample-card">
+        <div class="sample-canvas-wrap">
+          <canvas id="sample-canvas-3"></canvas>
+          <span class="sample-tag">POLYGON · MASK</span>
+        </div>
+        <div class="sample-meta">
+          <strong>Sample 3</strong>
+          <span>Polygons – retail scene</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -358,14 +251,11 @@
 <section id="contact" class="alt">
   <div class="wrap contact-grid">
     <div class="contact-info">
-      <span class="eyebrow" style="color:var(--accent-dark)">Contact</span>
+      <span class="eyebrow">Contact</span>
       <h2>Let's talk about your data</h2>
       <p>Tell us about your project, or ask for a pilot. You'll hear back from the founder within one business day.</p>
       <div class="contact-line"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Shaan Bishwas, Founder</div>
       <div class="contact-line"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:shaan@humanvisionai.com">shaan@humanvisionai.com</a></div>
-      <!-- Add phone/WhatsApp if wanted:
-      <div class="contact-line"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 XXXXX XXXXX</div>
-      -->
       <div class="contact-line"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Raipur, Chhattisgarh, India</div>
     </div>
 
@@ -399,11 +289,16 @@
 
 <footer>
   <div class="wrap foot">
-    <span class="logo"><span class="logo-mark" style="width:26px;height:26px"></span>Human Vision</span>
+    <a href="#top" class="logo-link">
+      <span class="logo-badge">
+        <img src="assets/human-vision-logo.jpg" alt="Human Vision Logo">
+      </span>
+    </a>
     <span>Data annotation for security &amp; video AI · Raipur, India</span>
     <span>© 2026 Human Vision</span>
   </div>
 </footer>
 
+<script type="module" src="js/vision3d.js"></script>
 </body>
 </html>
