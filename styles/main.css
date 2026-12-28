@@ -101,8 +101,8 @@ a { color: inherit; text-decoration: none; }
 
 .intro-stage {
   position: relative;
-  width: min(520px, 82vw);
-  aspect-ratio: 1360 / 655;
+  width: min(540px, 84vw);
+  aspect-ratio: 1372 / 618;
 }
 
 .intro-layer {
@@ -113,12 +113,12 @@ a { color: inherit; text-decoration: none; }
   object-fit: contain;
 }
 
-.intro-eye { transform-origin: 63.6% 31.6%; }
+.intro-eye { transform-origin: 61.81% 33.82%; }
 
 .intro-reticle {
   position: absolute;
-  left: 63.6%;
-  top: 31.6%;
+  left: 61.81%;
+  top: 33.82%;
   width: 24%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(0.3);
@@ -127,6 +127,8 @@ a { color: inherit; text-decoration: none; }
   opacity: 0;
   pointer-events: none;
 }
+
+.intro-px { transform-origin: 83% 16%; }
 
 .intro-reticle::before,
 .intro-reticle::after {

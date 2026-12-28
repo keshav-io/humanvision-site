@@ -16,8 +16,9 @@ export function initLogoAnimations() {
     gsap.set('.intro-h', { x: -60, opacity: 0 });
     gsap.set('.intro-v', { y: 55, opacity: 0 });
     gsap.set('.intro-arc', { clipPath: 'inset(0 100% 0 0)', opacity: 1 });
-    gsap.set('.intro-lid', { clipPath: 'inset(0 0 100% 0)', opacity: 1 });
+    gsap.set('.intro-lid', { y: -12, opacity: 0 });
     gsap.set('.intro-eye', { scale: 0, opacity: 0, scaleY: 0.1 });
+    gsap.set('.intro-px', { x: -20, y: 20, scale: 0.15, opacity: 0 });
     gsap.set('.intro-text', { clipPath: 'inset(100% 0 0 0)', y: 14, opacity: 0 });
     gsap.set('.intro-reticle', { scale: 0.35, opacity: 0, rotation: -40 });
     gsap.set('.intro-scanline', { left: '6%', opacity: 0 });
@@ -27,21 +28,22 @@ export function initLogoAnimations() {
       onComplete: () => intro.classList.add('is-done'),
     });
 
-    tl.to('.intro-reticle', { scale: 1, opacity: 0.9, rotation: 0, duration: 0.35, ease: 'back.out(1.6)' })
+    tl.to('.intro-reticle', { scale: 1, opacity: 0.9, rotation: 0, duration: 0.34, ease: 'back.out(1.6)' })
       .to('.intro-h', { x: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, '-=0.2')
       .to('.intro-v', { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, '-=0.28')
       .to('.intro-scanline', { opacity: 1, duration: 0.06 }, '-=0.22')
       .to('.intro-scanline', { left: '92%', duration: 0.42, ease: 'power2.inOut' }, '<')
       .to('.intro-arc', { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'power2.inOut' }, '<')
       .to('.intro-scanline', { opacity: 0, duration: 0.1 })
-      .to('.intro-lid', { clipPath: 'inset(0 0 0% 0)', duration: 0.22, ease: 'power2.out' }, '-=0.24')
+      .to('.intro-lid', { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' }, '-=0.24')
       .to('.intro-eye', { scale: 1, scaleY: 1, opacity: 1, duration: 0.28, ease: 'back.out(2)' }, '-=0.16')
-      .to('.intro-eye', { scaleY: 0.08, duration: 0.07, ease: 'power2.in' }, '+=0.1')
+      .to('.intro-px', { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.3, stagger: 0.07, ease: 'back.out(2.2)' }, '-=0.12')
+      .to('.intro-eye', { scaleY: 0.08, duration: 0.07, ease: 'power2.in' }, '-=0.18')
       .to('.intro-eye', { scaleY: 1, duration: 0.1, ease: 'power2.out' })
       .to('.intro-reticle', { scale: 1.5, opacity: 0, duration: 0.3, ease: 'power2.out' }, '-=0.2')
       .to('.intro-text', { clipPath: 'inset(0% 0 0 0)', y: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, '-=0.28')
       .to('.intro-caption', { opacity: 1, y: 0, duration: 0.22 }, '-=0.15')
-      .to({}, { duration: 0.25 });
+      .to({}, { duration: 0.35 });
   }
 
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
