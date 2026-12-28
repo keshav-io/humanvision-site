@@ -47,7 +47,6 @@
       100% { opacity: 0; transform: scale(1.55) rotate(12deg); }
     }
   </style>
-  <rect width="1377" height="621" fill="#ffffff"/>
   <g class="a-ret" fill="none" stroke="#0066ff" stroke-width="2.5">
     <circle cx="849.41" cy="210.64" r="92" stroke-dasharray="10 8"/>
     <line x1="849.41" y1="92.64" x2="849.41" y2="328.64"/>

@@ -12,7 +12,7 @@ export function initLogoAnimations() {
     if (timer) clearTimeout(timer);
     // Restart standalone infinite-zoom vector SVG animation cleanly
     if (introImg) {
-      introImg.src = `logo/human-vision-logo-animation.svg?t=${Date.now()}`;
+      introImg.src = `human_vision_logo/human-vision-logo-animation.svg?t=${Date.now()}`;
     }
     intro.classList.remove('is-done');
     timer = setTimeout(() => {
