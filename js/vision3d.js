@@ -366,7 +366,7 @@ function initHero3D() {
 
     currentYaw += (targetYaw - currentYaw) * 0.08;
     currentPitch += (targetPitch - currentPitch) * 0.08;
-    const radius = 10.3;
+    const radius = camera.aspect < 1.15 ? 12.2 : 10.3;
     camera.position.x = Math.sin(currentYaw) * Math.cos(currentPitch) * radius;
     camera.position.y = Math.sin(currentPitch) * radius + 0.5;
     camera.position.z = Math.cos(currentYaw) * Math.cos(currentPitch) * radius;
@@ -387,8 +387,11 @@ function initHero3D() {
       if (item.el) {
         projVec.set((item.box.min.x + item.box.max.x) * 0.5, item.box.max.y + 0.16, (item.box.min.z + item.box.max.z) * 0.5).project(camera);
         if (projVec.z < 1) {
-          item.el.style.left = `${(projVec.x * 0.5 + 0.5) * width}px`;
-          item.el.style.top = `${(-projVec.y * 0.5 + 0.5) * height}px`;
+          const padX = Math.min(48, width * 0.14);
+          const lx = Math.max(padX, Math.min(width - padX, (projVec.x * 0.5 + 0.5) * width));
+          const ly = Math.max(38, Math.min(height - 46, (-projVec.y * 0.5 + 0.5) * height));
+          item.el.style.left = `${lx}px`;
+          item.el.style.top = `${ly}px`;
           item.el.style.opacity = '1';
         } else {
           item.el.style.opacity = '0';

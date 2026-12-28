@@ -47,9 +47,22 @@
       <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle day or night mode" title="Switch Day / Night mode">
         <span class="theme-icon">☾</span><span class="theme-text">Night</span>
       </button>
-      <a href="#contact" class="btn">Request a pilot</a>
+      <a href="#contact" class="btn nav-cta">Request a pilot</a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
+  <!-- Mobile Slide-Down Navigation Drawer -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <a href="#services">Annotations</a>
+    <a href="#optics">3D Optics</a>
+    <a href="#process">QA Pipeline</a>
+    <a href="#samples">3D Samples</a>
+    <a href="#contact">Contact</a>
+    <button type="button" id="mobile-replay-btn" class="mobile-replay-btn">↻ Replay Logo Animation</button>
+    <a href="#contact" class="btn mobile-cta">Request a free pilot</a>
+  </nav>
 </header>
 
 <!-- HERO + KPI WRAPPER WITH SEAMLESS 3D GLASS RIBBONS FADE -->
@@ -93,7 +106,7 @@
             <button type="button" class="mode-btn" data-mode="segmentation">Mesh</button>
             <button type="button" class="mode-btn" data-mode="tracking">Tracking</button>
           </div>
-          <span class="hud-hint">Move cursor · Drag to orbit</span>
+          <span class="hud-hint" id="hud-hint-text">Move cursor · Drag to orbit</span>
         </div>
       </div>
     </div>

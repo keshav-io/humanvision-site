@@ -41,6 +41,32 @@ export function initThemeToggle() {
       applyTheme(!isDarkMode(), true);
     });
   }
+
+  // Mobile Hamburger Navigation Drawer
+  const menuBtn = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileReplay = document.getElementById('mobile-replay-btn');
+  if (menuBtn && mobileMenu) {
+    const closeMenu = () => {
+      menuBtn.classList.remove('is-open');
+      mobileMenu.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.classList.toggle('is-open');
+      mobileMenu.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+    if (mobileReplay) {
+      mobileReplay.addEventListener('click', () => {
+        closeMenu();
+        document.getElementById('replay-logo-btn')?.click();
+      });
+    }
+  }
 }
 
 // ==================== 1. RAZOR-SHARP VECTOR SVG LOGO INTRO ====================
