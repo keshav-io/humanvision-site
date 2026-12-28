@@ -1,5 +1,5 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
-import { initLogoAnimations, initServiceAnimations, initSampleOverlays } from './annotations.js';
+import { initThemeToggle, initLogoAnimations, initServiceAnimations, initSampleOverlays } from './annotations.js';
 
 // 1. Lightweight GPU-free scroll progress bar + click/touch ripple (ZERO Lenis / blur lag!)
 function initLightweightUX() {
@@ -115,10 +115,19 @@ function initHero3D() {
   rimLight.position.set(-6, 4, -5);
   scene.add(rimLight);
 
-  // Crisp studio grid
-  const grid = new THREE.GridHelper(18, 20, 0x0060f8, 0xd4e0f5);
+  // Crisp studio grid (reacts to Day / Night theme)
+  let grid = new THREE.GridHelper(18, 20, 0x0060f8, 0xd4e0f5);
   grid.position.y = -1.2;
   scene.add(grid);
+
+  const rebuildGrid = (dark) => {
+    scene.remove(grid);
+    grid.geometry.dispose();
+    grid = new THREE.GridHelper(18, 20, dark ? 0x38bdf8 : 0x0060f8, dark ? 0x1e3a6e : 0xd4e0f5);
+    grid.position.y = -1.2;
+    scene.add(grid);
+  };
+  if (document.documentElement.dataset.theme === 'dark') rebuildGrid(true);
 
   const shadowTex = makeSoftShadowTexture();
   const addShadowDecal = (parent, sx, sz) => {
@@ -232,10 +241,16 @@ function initHero3D() {
 
   const pillar = new THREE.Mesh(
     new THREE.BoxGeometry(0.56, 2.2, 0.56),
-    new THREE.MeshStandardMaterial({ color: 0xdbe5f6, roughness: 0.5 })
+    new THREE.MeshStandardMaterial({ color: document.documentElement.dataset.theme === 'dark' ? 0x243b6b : 0xdbe5f6, roughness: 0.5 })
   );
   pillar.position.set(2.3, -0.1, 0.35);
   scene.add(pillar);
+
+  window.addEventListener('hv-theme-change', (e) => {
+    const dark = Boolean(e.detail?.dark);
+    rebuildGrid(dark);
+    pillar.material.color.setHex(dark ? 0x243b6b : 0xdbe5f6);
+  });
 
   const targets = [];
   const suv = createSUV();
@@ -393,6 +408,7 @@ function initHero3D() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const safe = (fn) => { try { fn(); } catch (e) { console.error('[HumanVision]', e); } };
+  safe(initThemeToggle);
   safe(initLogoAnimations);
   safe(initLightweightUX);
   safe(initHero3D);

@@ -1,3 +1,48 @@
+function isDarkMode() {
+  return document.documentElement.dataset.theme === 'dark';
+}
+
+// ==================== 0. DAY / NIGHT MODE SWITCHER ====================
+export function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  const iconEl = btn?.querySelector('.theme-icon');
+  const textEl = btn?.querySelector('.theme-text');
+  const favicon = document.getElementById('site-favicon');
+
+  function applyTheme(dark, persist = false) {
+    if (dark) {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    if (iconEl) iconEl.textContent = dark ? '☀' : '☾';
+    if (textEl) textEl.textContent = dark ? 'Day' : 'Night';
+    if (favicon) {
+      favicon.href = dark
+        ? 'human_vision_logo/night/human-vision-logo-night.svg'
+        : 'human_vision_logo/human-vision-logo.svg';
+    }
+    document.querySelectorAll('img[data-day-src][data-night-src]').forEach((img) => {
+      const next = dark ? img.dataset.nightSrc : img.dataset.daySrc;
+      if (img.getAttribute('src')?.split('?')[0] !== next) {
+        img.src = next;
+      }
+    });
+    if (persist) {
+      try { localStorage.setItem('hv-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    window.dispatchEvent(new CustomEvent('hv-theme-change', { detail: { dark } }));
+  }
+
+  applyTheme(isDarkMode(), false);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      applyTheme(!isDarkMode(), true);
+    });
+  }
+}
+
 // ==================== 1. RAZOR-SHARP VECTOR SVG LOGO INTRO ====================
 export function initLogoAnimations() {
   const intro = document.getElementById('logo-intro');
@@ -10,9 +55,11 @@ export function initLogoAnimations() {
   function playIntro() {
     if (!intro) return;
     if (timer) clearTimeout(timer);
-    // Restart standalone infinite-zoom vector SVG animation cleanly
     if (introImg) {
-      introImg.src = `human_vision_logo/human-vision-logo-animation.svg?t=${Date.now()}`;
+      const baseSrc = isDarkMode()
+        ? introImg.dataset.nightSrc || 'human_vision_logo/night/human-vision-logo-night-animation.svg'
+        : introImg.dataset.daySrc || 'human_vision_logo/human-vision-logo-animation.svg';
+      introImg.src = `${baseSrc}?t=${Date.now()}`;
     }
     intro.classList.remove('is-done');
     timer = setTimeout(() => {
@@ -117,7 +164,7 @@ function registerCanvasTask(canvas, drawFn, withGrid = false) {
         const { w, h } = syncCanvasSize(item.canvas, item.ctx);
         item.ctx.clearRect(0, 0, w, h);
         if (item.withGrid) {
-          item.ctx.strokeStyle = 'rgba(0, 24, 80, 0.055)';
+          item.ctx.strokeStyle = isDarkMode() ? 'rgba(56, 189, 248, 0.1)' : 'rgba(0, 24, 80, 0.055)';
           item.ctx.lineWidth = 1;
           for (let gx = 0; gx < w; gx += 32) {
             item.ctx.beginPath(); item.ctx.moveTo(gx, 0); item.ctx.lineTo(gx, h); item.ctx.stroke();
@@ -230,21 +277,22 @@ function drawTracking(ctx, w, h, t) {
   drawPill(ctx, isOcc ? 'ID-07 · OCCLUDED' : 'ID-07 · LOCKED', x - 44, y - 22, isOcc ? '#059669' : '#001850');
 
   const barY = h - 22;
-  ctx.fillStyle = 'rgba(0, 24, 80, 0.12)'; ctx.beginPath(); ctx.roundRect(18, barY, w - 36, 6, 3); ctx.fill();
-  ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(18, barY, (w - 36) * prog, 6, 3); ctx.fill();
-  ctx.fillStyle = '#001850'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+  ctx.fillStyle = isDarkMode() ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 24, 80, 0.12)'; ctx.beginPath(); ctx.roundRect(18, barY, w - 36, 6, 3); ctx.fill();
+  ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.roundRect(18, barY, (w - 36) * prog, 6, 3); ctx.fill();
+  ctx.fillStyle = isDarkMode() ? '#e8f1ff' : '#001850'; ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
   ctx.fillText(`FRAME ${String(Math.floor(prog * 120) + 1).padStart(3, '0')}/120`, 18, barY - 6);
 }
 
 function drawClassification(ctx, w, h, t) {
+  const dark = isDarkMode();
   const tags = [
-    ['NIGHT · IR', 0.98, '#001850'],
+    ['NIGHT · IR', 0.98, dark ? '#38bdf8' : '#001850'],
     ['CCTV · HIGH', 0.95, '#6366f1'],
     ['RAIN · WET', 0.91, '#0ea5e9'],
-    ['PARKING LOT', 0.99, '#059669'],
+    ['PARKING LOT', 0.99, '#10b981'],
   ];
   const fw = w * 0.34, fh = h * 0.62, fx = 16, fy = (h - fh) / 2;
-  ctx.fillStyle = '#001850'; ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 10); ctx.fill();
+  ctx.fillStyle = dark ? '#0e2554' : '#001850'; ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 10); ctx.fill();
   const scanY = fy + ((t * 40) % fh);
   ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(fx + 6, scanY); ctx.lineTo(fx + fw - 6, scanY); ctx.stroke();
@@ -253,10 +301,10 @@ function drawClassification(ctx, w, h, t) {
   tags.forEach(([label, conf, col], idx) => {
     const ry = 50 + idx * 36;
     const fill = Math.min(1, conf - 0.04 + (Math.sin(t * 2 - idx * 0.8) * 0.5 + 0.5) * 0.07);
-    ctx.fillStyle = '#001850'; ctx.font = 'bold 10px "JetBrains Mono", monospace';
+    ctx.fillStyle = dark ? '#e8f1ff' : '#001850'; ctx.font = 'bold 10px "JetBrains Mono", monospace';
     ctx.fillText(label, rx, ry);
-    ctx.fillStyle = '#4f46e5'; ctx.fillText(`${Math.round(fill * 100)}%`, rx + maxBar - 26, ry);
-    ctx.fillStyle = 'rgba(0, 24, 80, 0.1)'; ctx.beginPath(); ctx.roundRect(rx, ry + 6, maxBar, 8, 4); ctx.fill();
+    ctx.fillStyle = dark ? '#60a5fa' : '#4f46e5'; ctx.fillText(`${Math.round(fill * 100)}%`, rx + maxBar - 26, ry);
+    ctx.fillStyle = dark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 24, 80, 0.1)'; ctx.beginPath(); ctx.roundRect(rx, ry + 6, maxBar, 8, 4); ctx.fill();
     ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(rx, ry + 6, maxBar * fill, 8, 4); ctx.fill();
   });
 }
@@ -280,6 +328,7 @@ function drawQA(ctx, w, h, t) {
 }
 
 function drawReview(ctx, w, h, t) {
+  const dark = isDarkMode();
   const cards = [
     ['TRUE ALERT ✓', '#059669', 'person · cam-04'],
     ['FALSE ALARM ✕', '#e11d48', 'shadow · glare'],
@@ -290,11 +339,11 @@ function drawReview(ctx, w, h, t) {
     const y = 42 + i * 48;
     const isAct = i === active;
     const ox = isAct ? 8 : 0;
-    ctx.fillStyle = isAct ? '#ffffff' : 'rgba(255,255,255,0.72)';
-    ctx.strokeStyle = isAct ? col : 'rgba(0,24,80,0.12)';
+    ctx.fillStyle = dark ? (isAct ? '#10244d' : 'rgba(12,26,58,0.75)') : (isAct ? '#ffffff' : 'rgba(255,255,255,0.72)');
+    ctx.strokeStyle = isAct ? col : (dark ? 'rgba(148,197,255,0.18)' : 'rgba(0,24,80,0.12)');
     ctx.lineWidth = isAct ? 2 : 1;
     ctx.beginPath(); ctx.roundRect(18 + ox, y, w - 36 - ox, 38, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#001850'; ctx.font = 'bold 11px "Inter", sans-serif'; ctx.fillText(sub, 30 + ox, y + 23);
+    ctx.fillStyle = dark ? '#f0f6ff' : '#001850'; ctx.font = 'bold 11px "Inter", sans-serif'; ctx.fillText(sub, 30 + ox, y + 23);
     ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
     const bw = ctx.measureText(badge).width + 14;
     ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(w - 28 - bw, y + 9, bw, 20, 6); ctx.fill();
