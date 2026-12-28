@@ -20,7 +20,7 @@ export function initThemeToggle() {
     if (favicon) {
       favicon.href = dark
         ? 'human_vision_logo/night/human-vision-logo-night.svg'
-        : 'human_vision_logo/human-vision-logo.svg';
+        : 'human_vision_logo/day/human-vision-logo.svg';
     }
     document.querySelectorAll('img[data-day-src][data-night-src]').forEach((img) => {
       const next = dark ? img.dataset.nightSrc : img.dataset.daySrc;
@@ -58,7 +58,7 @@ export function initLogoAnimations() {
     if (introImg) {
       const baseSrc = isDarkMode()
         ? introImg.dataset.nightSrc || 'human_vision_logo/night/human-vision-logo-night-animation.svg'
-        : introImg.dataset.daySrc || 'human_vision_logo/human-vision-logo-animation.svg';
+        : introImg.dataset.daySrc || 'human_vision_logo/day/human-vision-logo-animation.svg';
       introImg.src = `${baseSrc}?t=${Date.now()}`;
     }
     intro.classList.remove('is-done');
