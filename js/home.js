@@ -1,5 +1,5 @@
 import { initNavigation, initLogoIntro } from './common.js';
-import { initWhyScene } from './why-scene.js';
+import { initWhyScene } from './why-scene.js?v=14';
 
 function initHeroVideo() {
   const vid = document.getElementById('hero-bg-video');

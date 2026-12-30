@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles/main.css?v=11">
+  <link rel="stylesheet" href="styles/main.css?v=14">
 </head>
 <body>
 
@@ -196,7 +196,7 @@
     </div>
   </section>
 
-  <!-- WHY HUMAN VISION — HIGH-PASS-INSPIRED INTERACTIVE SHOWROOM -->
+  <!-- WHY HUMAN VISION — PHOTOREAL TOYOTA INTERSECTION ANNOTATION SHOWROOM -->
   <section id="why-us" class="optics-band">
     <div class="wrap">
       <div class="why-header-row">
@@ -204,74 +204,83 @@
           <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
           <h2>A focused annotation team built around real camera footage</h2>
         </div>
-        <p class="optics-lead">Inspect how we break real-world vehicles and people into structured classes, paint colors, license plates, clothing attributes, and face states. Click any object or switch lighting modes below.</p>
+        <p class="optics-lead">Inspect a real Toyota sedan, everyday pedestrian, and overhead traffic signal with PBR materials, bevelled geometry, surface imperfections, volumetric lighting, global illumination, and live optical depth of field. Click anywhere to inspect annotations.</p>
       </div>
 
-      <!-- Full-Width High-Pass-Style Interactive Showroom Stage -->
+      <!-- Full-Width Interactive Annotation Stage -->
       <div class="hp-stage" id="why-scene-shell">
-        <canvas id="why-scene-canvas" aria-label="Interactive showroom with floating vehicle, driver exit, pedestrian, and live attribute callouts"></canvas>
+        <canvas id="why-scene-canvas" aria-label="Interactive street intersection with Toyota Chaser sedan, pedestrian, traffic signal, live annotations, and depth of field"></canvas>
+        <!-- Crisp Projected 2D Bounding Boxes (Annotation View) -->
+        <div id="hp-bbox-layer" class="hp-bbox-layer" aria-hidden="true"></div>
         <!-- Crisp 1px SVG Leader-Line Callouts Layer -->
         <svg id="hp-callout-svg" class="hp-callout-svg" aria-hidden="true"></svg>
         <div id="hp-callout-labels" class="hp-callout-labels"></div>
 
-        <!-- Top-Left High-Pass Minimal Title & Target Switcher -->
+        <!-- Loading indicator while Toyota GLTF streams -->
+        <div id="hp-loading" class="hp-loading">Loading Toyota &amp; scene assets…</div>
+
+        <!-- Top-Left Minimal Target Switcher -->
         <div class="hp-top-left">
-          <div class="hp-brand-title">Vision Studio</div>
+          <div class="hp-brand-title">Annotation View</div>
           <div class="hp-nav-list" id="why-quick-chips" role="group" aria-label="Inspect scene targets">
-            <button type="button" class="hp-nav-item active" data-ent="car">
+            <button type="button" class="hp-nav-item active" data-ent="toyota">
               <span class="hp-nav-dot" style="background:#38bdf8"></span>
-              <span>Sports Coupe</span>
-            </button>
-            <button type="button" class="hp-nav-item" data-ent="wheels">
-              <span class="hp-nav-dot" style="background:#60a5fa"></span>
-              <span>Wheels &amp; Brakes</span>
-            </button>
-            <button type="button" class="hp-nav-item" data-ent="interior">
-              <span class="hp-nav-dot" style="background:#818cf8"></span>
-              <span>Cabin &amp; Glass</span>
+              <span>Toyota Sedan</span>
             </button>
             <button type="button" class="hp-nav-item" data-ent="person">
               <span class="hp-nav-dot" style="background:#10b981"></span>
-              <span>Person Attributes</span>
+              <span>Pedestrian</span>
             </button>
             <button type="button" class="hp-nav-item" data-ent="signal">
               <span class="hp-nav-dot" style="background:#f59e0b"></span>
               <span>Traffic Signal</span>
             </button>
+            <button type="button" class="hp-nav-item" data-ent="wheels">
+              <span class="hp-nav-dot" style="background:#60a5fa"></span>
+              <span>Wheels &amp; Plate</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="overview">
+              <span class="hp-nav-dot" style="background:#cbd5e1"></span>
+              <span>Full Intersection</span>
+            </button>
           </div>
         </div>
 
-        <!-- Top-Right Lighting Toggle & Subtle Hint -->
+        <!-- Top-Right Lighting, Signal State & Optical Controls -->
         <div class="hp-top-right">
-          <div class="hp-light-tabs" role="group" aria-label="Showroom lighting">
+          <div class="hp-light-tabs" role="group" aria-label="Lighting mode">
             <button type="button" class="hp-light-btn active" data-light="golden">Golden</button>
-            <button type="button" class="hp-light-btn" data-light="twilight">Twilight</button>
-            <button type="button" class="hp-light-btn" data-light="studio">Studio</button>
+            <button type="button" class="hp-light-btn" data-light="twilight">Night</button>
+            <button type="button" class="hp-light-btn" data-light="studio">Overcast</button>
           </div>
-          <div class="hp-micro-hint">Parked showcase · Click any object · Drag to orbit</div>
+          <div class="hp-toggle-row">
+            <button type="button" class="hp-mini-pill active" id="hp-ann-toggle" title="Toggle bounding boxes & callouts">Boxes ON</button>
+            <button type="button" class="hp-mini-pill active" id="hp-dof-toggle" title="Toggle optical Depth of Field">DOF ON</button>
+            <button type="button" class="hp-mini-pill" id="hp-sig-toggle" title="Cycle traffic signal color">Signal: RED</button>
+          </div>
+          <div class="hp-micro-hint">Click any object · Drag to orbit</div>
         </div>
 
-        <!-- Bottom High-Pass Swatch & Live Spec Strip -->
+        <!-- Bottom Swatch & Live Spec Strip -->
         <div class="hp-bottom-bar">
           <div class="hp-bottom-left">
-            <div class="hp-action-headline" id="hp-active-title">Ferrari 458 · Coupe</div>
-            <div class="hp-action-sub" id="hp-active-sub">Parked showcase · Inspect live paint, plate OCR, glass, rims &amp; person attributes</div>
+            <div class="hp-action-headline" id="hp-active-title">Toyota Chaser · Tourer V</div>
+            <div class="hp-action-sub" id="hp-active-sub">Make: Toyota · Clearcoat PBR · Click car, person, or signal to inspect</div>
           </div>
 
           <div class="hp-swatch-wrap">
-            <span class="hp-swatch-label" id="hp-swatch-label">Body Paint</span>
-            <div class="hp-swatches" id="hp-swatches" role="group" aria-label="Change active paint color attribute">
-              <button type="button" class="hp-swatch active" data-color="#0052cc" data-name="Cobalt Blue" style="background:#0052cc" title="Cobalt Blue"></button>
-              <button type="button" class="hp-swatch" data-color="#b91c1c" data-name="Rosso Corsa" style="background:#b91c1c" title="Rosso Corsa"></button>
-              <button type="button" class="hp-swatch" data-color="#d97706" data-name="Sunset Amber" style="background:#d97706" title="Sunset Amber"></button>
-              <button type="button" class="hp-swatch" data-color="#e2e8f0" data-name="Pearl White" style="background:#e2e8f0" title="Pearl White"></button>
-              <button type="button" class="hp-swatch" data-color="#047857" data-name="British Green" style="background:#047857" title="British Green"></button>
-              <button type="button" class="hp-swatch" data-color="#eab308" data-name="Giallo Modena" style="background:#eab308" title="Giallo Modena"></button>
-              <button type="button" class="hp-swatch" data-color="#111827" data-name="Nero Black" style="background:#111827" title="Nero Black"></button>
+            <span class="hp-swatch-label" id="hp-swatch-label">Toyota Paint</span>
+            <div class="hp-swatches" id="hp-swatches" role="group" aria-label="Change Toyota paint color">
+              <button type="button" class="hp-swatch active" data-color="#e5e7eb" data-name="Pearl White" style="background:#e5e7eb" title="Pearl White"></button>
+              <button type="button" class="hp-swatch" data-color="#0f4c81" data-name="Cobalt Blue" style="background:#0f4c81" title="Cobalt Blue"></button>
+              <button type="button" class="hp-swatch" data-color="#991b1b" data-name="Crimson Red" style="background:#991b1b" title="Crimson Red"></button>
+              <button type="button" class="hp-swatch" data-color="#111827" data-name="Jade Black" style="background:#111827" title="Jade Black"></button>
+              <button type="button" class="hp-swatch" data-color="#64748b" data-name="Silver Metallic" style="background:#64748b" title="Silver Metallic"></button>
+              <button type="button" class="hp-swatch" data-color="#065f46" data-name="Forest Green" style="background:#065f46" title="Forest Green"></button>
             </div>
           </div>
 
-          <button type="button" id="hp-door-btn" class="hp-door-cta">Inspect Person →</button>
+          <button type="button" id="hp-door-btn" class="hp-door-cta">Open Toyota Door →</button>
         </div>
       </div>
 
@@ -407,11 +416,11 @@
       <a href="#top" class="footer-logo-pill" aria-label="Human Vision">
         <img src="human_vision_logo/day/human-vision-logo.svg" alt="Human Vision Logo">
       </a>
-      <span>Computer vision data annotation &amp; QA · Raipur, India</span>
+      <span>Computer vision data annotation &amp; QA · Raipur, India · Toyota 3D model by Swiss_Fox (CC BY 4.0)</span>
       <span>© 2026 Human Vision</span>
     </div>
   </footer>
 
-  <script type="module" src="js/home.js?v=11"></script></script></script>
+  <script type="module" src="js/home.js?v=14"></script>
 </body>
 </html>

@@ -1955,7 +1955,8 @@ html[data-theme="dark"] .cap-more-strip {
   pointer-events: none;
   z-index: 2;
   background:
-    radial-gradient(ellipse 85% 75% at 50% 48%, transparent 52%, rgba(2, 8, 22, 0.52) 100%);
+    linear-gradient(180deg, rgba(2, 8, 22, 0.34) 0%, transparent 24%, transparent 72%, rgba(2, 8, 22, 0.62) 100%),
+    radial-gradient(ellipse 85% 75% at 50% 48%, transparent 50%, rgba(2, 8, 22, 0.56) 100%);
 }
 
 #why-scene-canvas {
@@ -1973,7 +1974,85 @@ html[data-theme="dark"] .cap-more-strip {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 4;
+}
+
+.hp-bbox-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 3;
+}
+
+.hp-bbox {
+  position: absolute;
+  border: 1.8px solid #38bdf8;
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35), inset 0 0 16px rgba(56, 189, 248, 0.08);
+  transition: opacity 0.16s ease;
+}
+
+.hp-bbox-tag {
+  position: absolute;
+  left: -1px;
+  top: -20px;
+  padding: 2px 7px;
+  border-radius: 4px 4px 0 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.hp-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 16, 38, 0.72);
+  color: #e0f2fe;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 12;
+  transition: opacity 0.35s ease;
+}
+.hp-loading.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hp-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin: 6px 0;
+  flex-wrap: wrap;
+}
+
+.hp-mini-pill {
+  border: 1px solid rgba(148, 197, 255, 0.28);
+  background: rgba(4, 14, 36, 0.65);
+  color: rgba(226, 238, 255, 0.78);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.16s ease;
+}
+.hp-mini-pill:hover { color: #ffffff; border-color: #38bdf8; }
+.hp-mini-pill.active {
+  background: rgba(0, 96, 248, 0.78);
+  border-color: #7dd3fc;
+  color: #ffffff;
 }
 
 .hp-callout-labels {
@@ -2028,10 +2107,14 @@ html[data-theme="dark"] .cap-more-strip {
 /* Top-Left High-Pass Minimal Nav Stack */
 .hp-top-left {
   position: absolute;
-  top: 22px;
-  left: 24px;
+  top: 16px;
+  left: 16px;
   z-index: 6;
   pointer-events: auto;
+  padding: 10px 14px 10px 12px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(4, 14, 36, 0.56) 0%, rgba(4, 14, 36, 0.24) 100%);
+  backdrop-filter: blur(8px);
 }
 
 .hp-brand-title {
