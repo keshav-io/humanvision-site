@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=5">
+  <link rel="stylesheet" href="styles/main.css?v=6">
 </head>
 <body>
 
@@ -188,35 +188,91 @@
     </div>
   </section>
 
-  <!-- WHY HUMAN VISION -->
+  <!-- WHY HUMAN VISION — HIGH-PASS-INSPIRED INTERACTIVE SHOWROOM -->
   <section id="why-us" class="optics-band">
-    <div class="wrap hardware-showcase">
-      <div class="why-scene-shell" id="why-scene-shell">
-        <canvas id="why-scene-canvas" aria-label="Interactive traffic environment with clickable vehicles, floating SUV with driver inside, pedestrian, and traffic signal"></canvas>
-        <div class="why-scene-topbar">
-          <span class="why-scene-status"><span class="pulse-dot"></span>CLICK ANY OBJECT TO INSPECT ATTRIBUTES</span>
-          <span class="why-scene-hint">Click floating SUV to exit driver</span>
+    <div class="wrap">
+      <div class="why-header-row">
+        <div>
+          <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
+          <h2>A focused annotation team built around real camera footage</h2>
         </div>
-        <div id="why-spec-card" class="why-spec-card" role="status" aria-live="polite"></div>
-        <div class="why-quick-chips" id="why-quick-chips" role="group" aria-label="Inspect objects">
-          <button type="button" class="why-chip-btn active" data-ent="floating_car">Floating SUV</button>
-          <button type="button" class="why-chip-btn" data-ent="driver">Driver</button>
-          <button type="button" class="why-chip-btn" data-ent="pedestrian">Pedestrian</button>
-          <button type="button" class="why-chip-btn" data-ent="sedan">Red Sedan</button>
-          <button type="button" class="why-chip-btn" data-ent="signal">Traffic Signal</button>
+        <p class="optics-lead">Inspect how we break every frame down into structured classes, vehicle colors, license plates, clothing attributes, and face states. Click the floating SUV to open the door and step the driver outside.</p>
+      </div>
+
+      <!-- Full-Width High-Pass-Style Interactive Showroom Stage -->
+      <div class="hp-stage" id="why-scene-shell">
+        <canvas id="why-scene-canvas" aria-label="Interactive showroom with floating vehicle, driver exit, pedestrian, and live attribute callouts"></canvas>
+        <!-- Crisp 1px SVG Leader-Line Callouts Layer -->
+        <svg id="hp-callout-svg" class="hp-callout-svg" aria-hidden="true"></svg>
+        <div id="hp-callout-labels" class="hp-callout-labels"></div>
+
+        <!-- Top-Left High-Pass Minimal Title & Target Switcher -->
+        <div class="hp-top-left">
+          <div class="hp-brand-title">Vision Studio</div>
+          <div class="hp-nav-list" id="why-quick-chips" role="group" aria-label="Inspect scene targets">
+            <button type="button" class="hp-nav-item active" data-ent="floating_car">
+              <span class="hp-nav-dot" style="background:#38bdf8"></span>
+              <span>Floating SUV</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="driver">
+              <span class="hp-nav-dot" style="background:#10b981"></span>
+              <span>Exit Driver</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="pedestrian">
+              <span class="hp-nav-dot" style="background:#f59e0b"></span>
+              <span>Pedestrian</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="sedan">
+              <span class="hp-nav-dot" style="background:#f43f5e"></span>
+              <span>Traffic Sedan</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="signal">
+              <span class="hp-nav-dot" style="background:#818cf8"></span>
+              <span>Traffic Signal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top-Right Lighting Toggle & Subtle Hint -->
+        <div class="hp-top-right">
+          <div class="hp-light-tabs" role="group" aria-label="Showroom lighting">
+            <button type="button" class="hp-light-btn active" data-light="studio">Studio</button>
+            <button type="button" class="hp-light-btn" data-light="daylight">Noon</button>
+          </div>
+          <div class="hp-micro-hint">Click any object · Drag to orbit</div>
+        </div>
+
+        <!-- Bottom High-Pass Swatch & Live Spec Strip -->
+        <div class="hp-bottom-bar">
+          <div class="hp-bottom-left">
+            <div class="hp-action-headline" id="hp-active-title">Toyota RAV4 · SUV</div>
+            <div class="hp-action-sub" id="hp-active-sub">Click the floating car to swing the door open &amp; inspect the driver outside</div>
+          </div>
+
+          <div class="hp-swatch-wrap">
+            <span class="hp-swatch-label" id="hp-swatch-label">Paint Color</span>
+            <div class="hp-swatches" id="hp-swatches" role="group" aria-label="Change active color attribute">
+              <button type="button" class="hp-swatch active" data-color="#0060f8" data-name="Cobalt Blue" style="background:#0060f8" title="Cobalt Blue"></button>
+              <button type="button" class="hp-swatch" data-color="#ea580c" data-name="Sunset Orange" style="background:#ea580c" title="Sunset Orange"></button>
+              <button type="button" class="hp-swatch" data-color="#dc2626" data-name="Crimson Red" style="background:#dc2626" title="Crimson Red"></button>
+              <button type="button" class="hp-swatch" data-color="#e2e8f0" data-name="Pearl White" style="background:#e2e8f0" title="Pearl White"></button>
+              <button type="button" class="hp-swatch" data-color="#10b981" data-name="Emerald Green" style="background:#10b981" title="Emerald Green"></button>
+              <button type="button" class="hp-swatch" data-color="#f59e0b" data-name="Amber Gold" style="background:#f59e0b" title="Amber Gold"></button>
+              <button type="button" class="hp-swatch" data-color="#1e293b" data-name="Stealth Black" style="background:#1e293b" title="Stealth Black"></button>
+            </div>
+          </div>
+
+          <button type="button" id="hp-door-btn" class="hp-door-cta">Open Door / Exit Driver →</button>
         </div>
       </div>
-      <div>
-        <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
-        <h2>A focused annotation team built around real camera footage</h2>
-        <p class="optics-lead">Our team comes from live video monitoring operations. We understand the edge cases that break vision models in production: night IR glare, partial occlusion, motion blur, oblique plates, and crowded frames.</p>
-        <ul class="why-list">
-          <li><span class="num">01</span><div><h4>Domain expertise</h4><p>Annotators trained specifically on surveillance, traffic, ALPR, and retail camera scenarios.</p></div></li>
-          <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch goes through multi-stage review and patch-level auditing with accuracy metrics reported alongside delivery.</p></div></li>
-          <li><span class="num">03</span><div><h4>Fast and direct</h4><p>Rapid guideline iterations and 48-hour pilot turnaround. You communicate directly with the founder.</p></div></li>
-          <li><span class="num">04</span><div><h4>Proven production delivery</h4><p>Actively delivering verified object detection datasets for a US-based AI video surveillance company.</p></div></li>
-        </ul>
-      </div>
+
+      <!-- 4 Crisp Why Human Vision Pillars Below Stage -->
+      <ul class="why-list why-list-4col">
+        <li><span class="num">01</span><div><h4>Domain expertise</h4><p>Annotators trained specifically on surveillance, traffic, ALPR, and retail camera scenarios.</p></div></li>
+        <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch goes through multi-stage review and patch-level auditing with accuracy metrics reported alongside delivery.</p></div></li>
+        <li><span class="num">03</span><div><h4>Fast and direct</h4><p>Rapid guideline iterations and 48-hour pilot turnaround. You communicate directly with the founder.</p></div></li>
+        <li><span class="num">04</span><div><h4>Proven production delivery</h4><p>Actively delivering verified object detection datasets for a US-based AI video surveillance company.</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -347,6 +403,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/home.js?v=5"></script>
+  <script type="module" src="js/home.js?v=6"></script>
 </body>
 </html>
