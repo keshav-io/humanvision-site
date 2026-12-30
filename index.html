@@ -9,7 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=9">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three.module.min.js",
+        "three/addons/": "./js/vendor/addons/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles/main.css?v=11">
 </head>
 <body>
 
@@ -196,7 +204,7 @@
           <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
           <h2>A focused annotation team built around real camera footage</h2>
         </div>
-        <p class="optics-lead">Inspect how we break every frame down into structured classes, vehicle colors, license plates, clothing attributes, and face states. Click the floating SUV to open the door and step the driver outside.</p>
+        <p class="optics-lead">Inspect how we break real-world vehicles and people into structured classes, paint colors, license plates, clothing attributes, and face states. Click any object or switch lighting modes below.</p>
       </div>
 
       <!-- Full-Width High-Pass-Style Interactive Showroom Stage -->
@@ -210,24 +218,24 @@
         <div class="hp-top-left">
           <div class="hp-brand-title">Vision Studio</div>
           <div class="hp-nav-list" id="why-quick-chips" role="group" aria-label="Inspect scene targets">
-            <button type="button" class="hp-nav-item active" data-ent="floating_car">
+            <button type="button" class="hp-nav-item active" data-ent="car">
               <span class="hp-nav-dot" style="background:#38bdf8"></span>
-              <span>Expedition SUV</span>
+              <span>Sports Coupe</span>
             </button>
-            <button type="button" class="hp-nav-item" data-ent="driver">
+            <button type="button" class="hp-nav-item" data-ent="wheels">
+              <span class="hp-nav-dot" style="background:#60a5fa"></span>
+              <span>Wheels &amp; Brakes</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="interior">
+              <span class="hp-nav-dot" style="background:#818cf8"></span>
+              <span>Cabin &amp; Glass</span>
+            </button>
+            <button type="button" class="hp-nav-item" data-ent="person">
               <span class="hp-nav-dot" style="background:#10b981"></span>
-              <span>Exit Driver</span>
-            </button>
-            <button type="button" class="hp-nav-item" data-ent="pedestrian">
-              <span class="hp-nav-dot" style="background:#f59e0b"></span>
-              <span>Pedestrian</span>
-            </button>
-            <button type="button" class="hp-nav-item" data-ent="sedan">
-              <span class="hp-nav-dot" style="background:#f43f5e"></span>
-              <span>Traffic Sedan</span>
+              <span>Person Attributes</span>
             </button>
             <button type="button" class="hp-nav-item" data-ent="signal">
-              <span class="hp-nav-dot" style="background:#818cf8"></span>
+              <span class="hp-nav-dot" style="background:#f59e0b"></span>
               <span>Traffic Signal</span>
             </button>
           </div>
@@ -246,24 +254,24 @@
         <!-- Bottom High-Pass Swatch & Live Spec Strip -->
         <div class="hp-bottom-bar">
           <div class="hp-bottom-left">
-            <div class="hp-action-headline" id="hp-active-title">Expedition 4x4 · SUV</div>
-            <div class="hp-action-sub" id="hp-active-sub">Click the SUV to open the door &amp; step the driver outside</div>
+            <div class="hp-action-headline" id="hp-active-title">Ferrari 458 · Coupe</div>
+            <div class="hp-action-sub" id="hp-active-sub">Parked showcase · Inspect live paint, plate OCR, glass, rims &amp; person attributes</div>
           </div>
 
           <div class="hp-swatch-wrap">
-            <span class="hp-swatch-label" id="hp-swatch-label">Paint Color</span>
-            <div class="hp-swatches" id="hp-swatches" role="group" aria-label="Change active color attribute">
-              <button type="button" class="hp-swatch active" data-color="#0060f8" data-name="Cobalt Blue" style="background:#0060f8" title="Cobalt Blue"></button>
-              <button type="button" class="hp-swatch" data-color="#ea580c" data-name="Sunset Orange" style="background:#ea580c" title="Sunset Orange"></button>
-              <button type="button" class="hp-swatch" data-color="#dc2626" data-name="Crimson Red" style="background:#dc2626" title="Crimson Red"></button>
+            <span class="hp-swatch-label" id="hp-swatch-label">Body Paint</span>
+            <div class="hp-swatches" id="hp-swatches" role="group" aria-label="Change active paint color attribute">
+              <button type="button" class="hp-swatch active" data-color="#0052cc" data-name="Cobalt Blue" style="background:#0052cc" title="Cobalt Blue"></button>
+              <button type="button" class="hp-swatch" data-color="#b91c1c" data-name="Rosso Corsa" style="background:#b91c1c" title="Rosso Corsa"></button>
+              <button type="button" class="hp-swatch" data-color="#d97706" data-name="Sunset Amber" style="background:#d97706" title="Sunset Amber"></button>
               <button type="button" class="hp-swatch" data-color="#e2e8f0" data-name="Pearl White" style="background:#e2e8f0" title="Pearl White"></button>
-              <button type="button" class="hp-swatch" data-color="#10b981" data-name="Emerald Green" style="background:#10b981" title="Emerald Green"></button>
-              <button type="button" class="hp-swatch" data-color="#f59e0b" data-name="Amber Gold" style="background:#f59e0b" title="Amber Gold"></button>
-              <button type="button" class="hp-swatch" data-color="#1e293b" data-name="Stealth Black" style="background:#1e293b" title="Stealth Black"></button>
+              <button type="button" class="hp-swatch" data-color="#047857" data-name="British Green" style="background:#047857" title="British Green"></button>
+              <button type="button" class="hp-swatch" data-color="#eab308" data-name="Giallo Modena" style="background:#eab308" title="Giallo Modena"></button>
+              <button type="button" class="hp-swatch" data-color="#111827" data-name="Nero Black" style="background:#111827" title="Nero Black"></button>
             </div>
           </div>
 
-          <button type="button" id="hp-door-btn" class="hp-door-cta">Open Door / Exit Driver →</button>
+          <button type="button" id="hp-door-btn" class="hp-door-cta">Inspect Person →</button>
         </div>
       </div>
 
@@ -404,6 +412,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/home.js?v=9"></script></script>
+  <script type="module" src="js/home.js?v=11"></script></script></script>
 </body>
 </html>
