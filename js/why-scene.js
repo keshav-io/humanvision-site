@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.170.0';
+import * as THREE from './vendor/three.module.min.js';
 
 // Helper: crisp glowing 3D corner-bracket bounding box (zero GC per frame)
 function createCornerBox(color = 0x38bdf8) {
