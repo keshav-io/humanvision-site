@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Human Vision | 3D Vision AI &amp; Object Detection Annotation</title>
-  <meta name="description" content="Human Vision delivers accurate object detection annotation for security, CCTV and retail vision AI, with a reviewed QA process and secure delivery. Based in India.">
+  <title>Human Vision | Computer Vision Data Annotation &amp; QA</title>
+  <meta name="description" content="Human Vision delivers accurate computer vision annotation for object detection, vehicle classification, person attributes, face data, LPR OCR, and Voxel51 FiftyOne QA.">
   <link rel="icon" id="site-favicon" type="image/svg+xml" href="human_vision_logo/day/human-vision-logo.svg">
   <script>
     (function(){try{if(localStorage.getItem('hv-theme')==='dark'){document.documentElement.dataset.theme='dark';}}catch(e){}})();
@@ -16,350 +16,328 @@
 </head>
 <body>
 
-  <!-- Razor-sharp Infinite-Zoom Vector SVG Logo Intro Animation -->
-  <div id="logo-intro" class="logo-intro" role="dialog" aria-label="Human Vision logo intro animation">
-    <div class="intro-stage">
-      <img id="intro-svg-img" src="human_vision_logo/day/human-vision-logo-animation.svg" data-day-src="human_vision_logo/day/human-vision-logo-animation.svg" data-night-src="human_vision_logo/night/human-vision-logo-night-animation.svg" alt="Human Vision" class="intro-svg-full">
-    </div>
-    <div class="intro-caption is-visible">Launching Vision AI Studio</div>
-    <button type="button" id="intro-skip" class="intro-skip">Skip intro →</button>
-  </div>
-
-  <!-- GPU-cheap scroll progress bar -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
-<header>
-  <div class="wrap nav">
-    <div class="nav-brand">
-      <a href="#top" class="logo-link-clean" aria-label="Human Vision Home">
-        <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo" class="nav-logo-img">
-      </a>
-      <button type="button" id="replay-logo-btn" class="replay-btn" title="Replay logo animation">↻ <span>Logo FX</span></button>
-    </div>
-    <ul>
-      <li><a href="services.html">Services 3D</a></li>
-      <li><a href="#services">Annotations</a></li>
-      <li><a href="#optics">3D Optics</a></li>
-      <li><a href="#process">QA Pipeline</a></li>
-      <li><a href="#samples">3D Samples</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle day or night mode" title="Switch Day / Night mode">
-        <span class="theme-icon">☾</span><span class="theme-text">Night</span>
-      </button>
-      <a href="#contact" class="btn nav-cta">Request a pilot</a>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <!-- Mobile Slide-Down Navigation Drawer -->
-  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
-    <a href="services.html">Services 3D (Before / After)</a>
-    <a href="#services">Annotations</a>
-    <a href="#optics">3D Optics</a>
-    <a href="#process">QA Pipeline</a>
-    <a href="#samples">3D Samples</a>
-    <a href="#contact">Contact</a>
-    <button type="button" id="mobile-replay-btn" class="mobile-replay-btn">↻ Replay Logo Animation</button>
-    <a href="#contact" class="btn mobile-cta">Request a free pilot</a>
-  </nav>
-</header>
-
-<!-- HERO + KPI WRAPPER WITH SEAMLESS 3D GLASS RIBBONS FADE -->
-<div class="hero-band" id="top">
-  <div class="hero-bg-wrap" aria-hidden="true">
-    <img src="assets/hero-ribbons-3d.jpg" alt="" class="hero-bg-img">
-    <div class="hero-bg-fade"></div>
-  </div>
-
-  <div class="hero">
-    <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow"><span class="pulse-dot"></span>Data annotation for vision AI</span>
-      <h1>Accurate labels for <span>security &amp; video AI</span> models</h1>
-      <p class="lead">Human Vision delivers object detection annotation for CCTV, security and retail vision AI, with a reviewed QA process and secure delivery.</p>
-      <div class="hero-ctas">
-        <a href="services.html" class="btn">Explore 3D Services Studio →</a>
-        <a href="#contact" class="btn btn-ghost">Get a free 200-image pilot</a>
+  <header>
+    <div class="wrap nav">
+      <div class="nav-brand">
+        <a href="index.html" class="logo-link-clean" aria-label="Human Vision Home">
+          <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo" class="nav-logo-img">
+        </a>
       </div>
-      <div class="hero-points">
-        <div>Multi-stage QA review</div>
-        <div>NDA &amp; secure workflow</div>
-        <div>COCO · YOLO · VOC</div>
-      </div>
-    </div>
-
-    <!-- Lightweight 60FPS Interactive 3D Vision AI Viewport -->
-    <div class="stage-shell" id="hero-stage-shell">
-      <img src="assets/studio-ai-camera.jpg" alt="Human Vision 3D optical AI camera" class="stage-fallback">
-      <canvas id="hero-3d-canvas" aria-label="Interactive 3D Vision AI Surveillance Scene"></canvas>
-      <div class="hud-overlay">
-        <div class="hud-topbar">
-          <span class="hud-status"><span class="pulse-dot"></span><span id="hud-mode-text">MODE: 3D OBJECT DETECTION</span></span>
-          <span id="hud-frame">frame 01842</span>
-        </div>
-        <div id="hud-labels"></div>
-        <div class="hud-controls">
-          <div class="mode-pills" role="group" aria-label="3D Vision Modes">
-            <button type="button" class="mode-btn active" data-mode="detection">Detection</button>
-            <button type="button" class="mode-btn" data-mode="ir">Night IR</button>
-            <button type="button" class="mode-btn" data-mode="segmentation">Mesh</button>
-            <button type="button" class="mode-btn" data-mode="tracking">Tracking</button>
-          </div>
-          <span class="hud-hint" id="hud-hint-text">Move cursor · Drag to orbit</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-
-  <!-- COLOR-CODED KPI STRIP (Blends smoothly out of hero ribbons) -->
-  <div class="kpi-strip">
-    <div class="wrap kpi-grid">
-      <div class="kpi-card"><strong>99.6%</strong><span>Target box &amp; QA precision</span></div>
-      <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → QA</span></div>
-      <div class="kpi-card"><strong>200 Free</strong><span>Sample pilot batch offer</span></div>
-      <div class="kpi-card"><strong>4+ Formats</strong><span>COCO · YOLO · VOC · CSV</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- SERVICES: ALL 6 WITH COLOR-CODED LIVE ANIMATIONS -->
-<section id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Animated Annotation Suite</span>
-      <h2>Annotation built for vision AI teams</h2>
-      <p>Every workflow below runs live in our smooth 30fps preview engine. <a href="services.html" style="color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;">Open the Interactive 3D Before / After Services Studio →</a></p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <div class="anim-box"><canvas id="svc-anim-bbox"></canvas><span class="anim-badge">LIVE · BBOX</span></div>
-        <div class="card-body"><h3>Bounding boxes</h3><p>Tight, consistent boxes for people, vehicles and objects, including small, distant and partly hidden targets.</p></div>
-      </div>
-      <div class="card">
-        <div class="anim-box"><canvas id="svc-anim-poly"></canvas><span class="anim-badge">LIVE · MASK</span></div>
-        <div class="card-body"><h3>Polygons &amp; segmentation</h3><p>Precise outlines for objects where shape matters, with model-assisted pre-labelling to speed up delivery.</p></div>
-      </div>
-      <div class="card">
-        <div class="anim-box"><canvas id="svc-anim-track"></canvas><span class="anim-badge">LIVE · TRACK</span></div>
-        <div class="card-body"><h3>Video object tracking</h3><p>Consistent object IDs across frames for CCTV and security footage, including through occlusion.</p></div>
-      </div>
-      <div class="card">
-        <div class="anim-box"><canvas id="svc-anim-class"></canvas><span class="anim-badge">LIVE · TAGS</span></div>
-        <div class="card-body"><h3>Image classification</h3><p>Scene and frame-level tags such as day/night, weather, camera view and event type.</p></div>
-      </div>
-      <div class="card">
-        <div class="anim-box"><canvas id="svc-anim-qa"></canvas><span class="anim-badge">LIVE · QA FIX</span></div>
-        <div class="card-body"><h3>Label QA &amp; correction</h3><p>We audit and fix existing datasets, find labelling errors and report on accuracy before you train.</p></div>
-      </div>
-      <div class="card">
-        <div class="anim-box"><canvas id="svc-anim-review"></canvas><span class="anim-badge">LIVE · REVIEW</span></div>
-        <div class="card-body"><h3>Detection review</h3><p>Human review of model detections: true alert, false alarm or missed object, to help reduce false positives.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HIGH-CONTRAST DEEP-NAVY & COBALT-INDIGO 3D OPTICS BAND -->
-<section id="optics">
-  <div class="wrap hardware-showcase">
-    <div class="hardware-frame">
-      <img src="assets/studio-ai-camera.jpg" alt="Human Vision 3D optical AI camera hardware render">
-      <div class="lens-pulse" aria-hidden="true"></div>
-      <span class="hw-chip c1">3-STAGE QA · VERIFIED</span>
-      <span class="hw-chip c2">NDA · ZERO RETENTION</span>
-    </div>
-    <div>
-      <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
-      <h2>A small, focused team that understands security footage</h2>
-      <p class="optics-lead">Our background is in running live video monitoring operations. We know what a security model needs to catch, and which edge cases trip it up: night IR, glare, rain, crowds and distant figures.</p>
-      <ul class="why-list">
-        <li><span class="num">01</span><div><h4>Domain knowledge</h4><p>Annotators trained on real surveillance and monitoring scenarios, not generic image sets.</p></div></li>
-        <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch is reviewed before delivery, with accuracy reported alongside the data.</p></div></li>
-        <li><span class="num">03</span><div><h4>Fast and responsive</h4><p>Quick replies, quick guideline updates and short pilot turnaround. You talk directly to the founder.</p></div></li>
-        <li><span class="num">04</span><div><h4>Proven delivery</h4><p>Currently delivering object detection annotation for a US-based AI video surveillance company.</p></div></li>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#process">QA Pipeline</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 4-STAGE VISUAL QA PIPELINE WITH 3D GLASS SCULPTURE -->
-<section id="process">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">How we work</span>
-      <h2>A clear process with QA built in</h2>
-      <p>From your guideline to a reviewed, ready-to-train export across four optical verification stages.</p>
-    </div>
-
-    <div class="qa-visual-banner">
-      <img src="assets/qa-pipeline-3d.jpg" alt="3D translucent glass pipeline illustrating four visual QA stages in cobalt, cyan, indigo, and emerald">
-    </div>
-
-    <div class="steps">
-      <div class="step"><h3>Scope &amp; guideline</h3><p>We review your data and labelling guide, clarify edge cases and agree on classes, formats and timelines.</p></div>
-      <div class="step"><h3>Pilot batch</h3><p>We label a sample, measure time per object and accuracy, and share results before full production.</p></div>
-      <div class="step"><h3>Annotate &amp; review</h3><p>Annotators label, reviewers check, and a final QA pass samples every batch before it leaves.</p></div>
-      <div class="step"><h3>Deliver &amp; report</h3><p>You get the export in your format, with a short accuracy and issues report for each batch.</p></div>
-    </div>
-    <div class="qa-note"><strong>Three-stage QA:</strong> annotator → reviewer → final QA check. Rejected labels go back for rework before delivery, never after.</div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section id="tools-section">
-  <div class="wrap split">
-    <div class="section-head" style="margin-bottom:0">
-      <span class="eyebrow">Tools &amp; formats</span>
-      <h2>Fits into your pipeline</h2>
-      <p>We work in your annotation platform or ours, and deliver in the format your training code expects.</p>
-    </div>
-    <div>
-      <div class="tool-group">
-        <h4>Platforms</h4>
-        <div class="tags"><span class="tag">CVAT</span><span class="tag">Label Studio</span><span class="tag">Your in-house tool</span></div>
-      </div>
-      <div class="tool-group">
-        <h4>Export formats</h4>
-        <div class="tags"><span class="tag">COCO JSON</span><span class="tag">YOLO</span><span class="tag">Pascal VOC XML</span><span class="tag">CSV</span></div>
-      </div>
-      <div class="tool-group" style="margin-bottom:0">
-        <h4>Data types</h4>
-        <div class="tags"><span class="tag">CCTV &amp; security video</span><span class="tag">Retail cameras</span><span class="tag">Night / IR footage</span><span class="tag">Still images</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SECURITY -->
-<section id="security">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Data security</span>
-      <h2>Your data stays protected</h2>
-      <p>Security footage is sensitive. Our workflow is built around keeping it that way.</p>
-    </div>
-    <div class="sec-grid">
-      <div class="sec-item"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><p>NDA signed before any data is shared, and confidentiality agreements for every team member</p></div>
-      <div class="sec-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><p>Individual logins with project-level access, removed when work ends</p></div>
-      <div class="sec-item"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p>No personal devices, USB drives or personal cloud storage for client data</p></div>
-      <div class="sec-item"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg><p>Local copies deleted at project end, with written confirmation</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- GENERATED 3D STUDIO SAMPLES WITH LIVE ANIMATED OVERLAYS -->
-<section id="samples">
-  <div class="wrap">
-    <div class="samples-toolbar">
-      <div class="section-head">
-        <span class="eyebrow">Sample work · 3D Renders</span>
-        <h2>See the quality for yourself</h2>
-        <p>Custom 3D studio scenes layered with live animated annotations. Toggle raw vs annotated below.</p>
-      </div>
-      <div class="overlay-toggle" role="group" aria-label="Toggle annotation overlay">
-        <button type="button" class="active" data-view="annotated">Annotated</button>
-        <button type="button" data-view="raw">Raw 3D Frame</button>
-      </div>
-    </div>
-
-    <div class="samples" id="samples-grid">
-      <div class="sample-card">
-        <div class="sample-media">
-          <img src="assets/sample-night-ir.jpg" alt="Night CCTV parking lot 3D render with vehicle and occluded person" loading="lazy">
-          <canvas id="overlay-sample-1" class="sample-overlay"></canvas>
-          <span class="sample-tag">IR · BOUNDING BOX</span>
-        </div>
-        <div class="sample-meta"><div><strong>Sample 1</strong><span>Bounding boxes – night CCTV</span></div><span class="sample-acc">99.6% IoU</span></div>
-      </div>
-      <div class="sample-card">
-        <div class="sample-media">
-          <img src="assets/sample-tracking.jpg" alt="Smart parking courtyard 3D diorama in navy and blue with moving vehicles and pedestrians" loading="lazy">
-          <canvas id="overlay-sample-2" class="sample-overlay"></canvas>
-          <span class="sample-tag">TRACKING · ID LOCK</span>
-        </div>
-        <div class="sample-meta"><div><strong>Sample 2</strong><span>Video tracking – parking lot</span></div><span class="sample-acc">ID-LOCKED</span></div>
-      </div>
-      <div class="sample-card">
-        <div class="sample-media">
-          <img src="assets/sample-retail.jpg" alt="Minimalist white isometric retail store 3D render with shoppers" loading="lazy">
-          <canvas id="overlay-sample-3" class="sample-overlay"></canvas>
-          <span class="sample-tag">POLYGON · MASK</span>
-        </div>
-        <div class="sample-meta"><div><strong>Sample 3</strong><span>Polygons – retail scene</span></div><span class="sample-acc">PIXEL-TIGHT</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PILOT CTA -->
-<section>
-  <div class="wrap">
-    <div class="pilot">
-      <div>
-        <h2>Try us with a free 200-image pilot</h2>
-        <p>Send a small batch and your guideline. We'll return it labelled, with an accuracy report, so you can judge our quality before committing.</p>
-      </div>
       <div class="nav-actions">
-        <a href="services.html" class="btn">Explore 3D Services</a>
-        <a href="#contact" class="btn">Request a pilot</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle day or night mode" title="Switch Day / Night mode">
+          <span class="theme-icon">☾</span><span class="theme-text">Night</span>
+        </button>
+        <a href="#contact" class="btn nav-cta">Request a pilot</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-  </div>
-</section>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+      <a href="services.html">Services</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#process">QA Pipeline</a>
+      <a href="#security">Security</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn mobile-cta">Request a free 200-image pilot</a>
+    </nav>
+  </header>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-info">
-      <span class="eyebrow">Contact</span>
-      <h2>Let's talk about your data</h2>
-      <p>Tell us about your project, or ask for a pilot. You'll hear back from the founder within one business day.</p>
-      <div class="contact-line"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Shaan Bishwas, Founder</div>
-      <div class="contact-line"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:shaan@humanvisionai.com">shaan@humanvisionai.com</a></div>
-      <div class="contact-line"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Raipur, Chhattisgarh, India</div>
+  <!-- FULL-SCREEN LOOPING LABELED COMPUTER VISION VIDEO HERO -->
+  <section class="video-hero" id="top">
+    <div class="video-hero-media" aria-hidden="true">
+      <video id="hero-bg-video" class="video-hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero-labeled-poster.jpg">
+        <source src="assets/hero-labeled-loop.mp4" type="video/mp4">
+      </video>
+      <div class="video-hero-scrim"></div>
     </div>
 
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="contact">
-      <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
-      <div class="row">
-        <div><label for="name">Name</label><input id="name" name="name" required></div>
-        <div><label for="email">Work email</label><input id="email" type="email" name="email" required></div>
-      </div>
-      <div class="row">
-        <div><label for="company">Company</label><input id="company" name="company"></div>
-        <div><label for="type">I'm interested in</label>
-          <select id="type" name="interest">
-            <option>Free pilot</option>
-            <option>Bounding boxes</option>
-            <option>Polygons / segmentation</option>
-            <option>Video tracking</option>
-            <option>Label QA / detection review</option>
-            <option>Delivery partnership</option>
-            <option>Something else</option>
-          </select>
+    <div class="wrap video-hero-inner">
+      <div class="video-hero-copy">
+        <span class="eyebrow dark"><span class="pulse-dot"></span>Computer Vision Data Annotation &amp; QA</span>
+        <h1>Precision training data for <span>production vision AI</span></h1>
+        <p class="lead">Human Vision labels images and video with verified bounding boxes, vehicle classification, person attributes, face poses, LPR OCR, and Voxel51 FiftyOne QA — delivered clean in YOLO and COCO JSON.</p>
+        <div class="hero-ctas">
+          <a href="services.html" class="btn">Explore Services →</a>
+          <a href="#contact" class="btn btn-video-ghost">Get a free 200-image pilot</a>
+        </div>
+        <div class="video-hero-points">
+          <div>3-stage review + Voxel51 QA</div>
+          <div>NDA &amp; zero data retention</div>
+          <div>YOLO · COCO JSON · Pascal VOC</div>
         </div>
       </div>
-      <div><label for="msg">About your project</label><textarea id="msg" name="message" placeholder="Data type, approximate volume, classes, timeline…"></textarea></div>
-      <button type="submit" class="btn">Send message</button>
-    </form>
-  </div>
-</section>
 
-<footer>
-  <div class="wrap foot">
-    <a href="#top" class="footer-logo-pill" aria-label="Human Vision">
-      <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo">
-    </a>
-    <span>Data annotation for security &amp; video AI · Raipur, India</span>
-    <span>© 2026 Human Vision</span>
-  </div>
-</footer>
+      <div class="video-live-pill" aria-hidden="true">
+        <span class="pulse-dot"></span>
+        <span>LIVE LABELED FEED · MULTI-OBJECT DETECTION &amp; TRACKING</span>
+      </div>
+    </div>
+  </section>
 
-<script type="module" src="js/vision3d.js"></script>
+  <!-- KPI STRIP -->
+  <div class="kpi-strip kpi-strip-clean">
+    <div class="wrap kpi-grid">
+      <div class="kpi-card"><strong>99.6%</strong><span>Verified box &amp; QA accuracy</span></div>
+      <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → Voxel51 QA</span></div>
+      <div class="kpi-card"><strong>200 Free</strong><span>Sample pilot batch before scaling</span></div>
+      <div class="kpi-card"><strong>4+ Formats</strong><span>YOLO · COCO JSON · VOC · CSV</span></div>
+    </div>
+  </div>
+
+  <!-- CORE SERVICES OVERVIEW -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">Core Annotation Services</span>
+          <h2>Structured datasets built for real-world vision models</h2>
+          <p>Explore our core annotation workflows across traffic, security CCTV, retail analytics, biometrics, and post-annotation QA.</p>
+        </div>
+        <a href="services.html" class="btn">View All 10 Services →</a>
+      </div>
+
+      <div class="cap-grid">
+        <a href="services.html#svc-image-annotation" class="cap-card">
+          <div class="cap-thumb">
+            <img src="assets/services/01-image-annotation.jpg" alt="Image annotation object detection sample" loading="lazy">
+            <span class="cap-badge">YOLO · COCO JSON</span>
+          </div>
+          <div class="cap-body">
+            <h3>Image Annotation</h3>
+            <p>Tight, verified bounding boxes for vehicles, pedestrians, cyclists, and signage in dense street and CCTV scenes.</p>
+            <span class="cap-link">View details &amp; sample →</span>
+          </div>
+        </a>
+
+        <a href="services.html#svc-vehicle-classification" class="cap-card">
+          <div class="cap-thumb">
+            <img src="assets/services/02-vehicle-classification.jpg" alt="Vehicle classification sample" loading="lazy">
+            <span class="cap-badge">TYPE · MAKE · COLOR</span>
+          </div>
+          <div class="cap-body">
+            <h3>Vehicle Classification</h3>
+            <p>Multi-attribute labeling across vehicle types (car, SUV, truck, bus, bike), makes (Toyota, Ford, Honda), and body colors.</p>
+            <span class="cap-link">View details &amp; sample →</span>
+          </div>
+        </a>
+
+        <a href="services.html#svc-object-attributes" class="cap-card">
+          <div class="cap-thumb">
+            <img src="assets/services/03-object-attributes.jpg" alt="Person clothing and accessory attributes sample" loading="lazy">
+            <span class="cap-badge">CLOTHING · ACCESSORIES</span>
+          </div>
+          <div class="cap-body">
+            <h3>Object Attributes</h3>
+            <p>Fine-grained person attributes including upper/lower clothing types, colors, handbags, backpacks, beanies, and eyewear.</p>
+            <span class="cap-link">View details &amp; sample →</span>
+          </div>
+        </a>
+
+        <a href="services.html#svc-face-annotation" class="cap-card">
+          <div class="cap-thumb">
+            <img src="assets/services/04-face-annotation.jpg" alt="Face head pose and mask annotation sample" loading="lazy">
+            <span class="cap-badge">POSE · MASK · BLUR</span>
+          </div>
+          <div class="cap-body">
+            <h3>Face Data Annotation</h3>
+            <p>Head pose angles (front, left, right, top view), masked faces, and low-quality/blurry surveillance face classification.</p>
+            <span class="cap-link">View details &amp; sample →</span>
+          </div>
+        </a>
+
+        <a href="services.html#svc-lpr-annotation" class="cap-card">
+          <div class="cap-thumb">
+            <img src="assets/services/lpr-scan-loop.webp" alt="License plate recognition OCR annotation sample" loading="lazy">
+            <span class="cap-badge">PLATE BOX · OCR</span>
+          </div>
+          <div class="cap-body">
+            <h3>LPR Annotation (OCR)</h3>
+            <p>Tight license plate bounding boxes paired with character-level OCR transcription and vehicle linkage for ALPR systems.</p>
+            <span class="cap-link">View details &amp; sample →</span>
+          </div>
+        </a>
+
+        <a href="services.html#svc-qa-evaluation" class="cap-card">
+          <div class="cap-thumb">
+            <img src="assets/services/06-qa-evaluation.jpg" alt="Voxel51 FiftyOne QA and model evaluation sample" loading="lazy">
+            <span class="cap-badge">VOXEL51 · FIFTYONE</span>
+          </div>
+          <div class="cap-body">
+            <h3>QA &amp; Model Evaluation</h3>
+            <p>Post-annotation auditing in Voxel51 (FiftyOne) with patch-level GT vs prediction review, error triage, and mAP/IoU reports.</p>
+            <span class="cap-link">View Voxel51 patches →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="cap-more-strip">
+        <span>Also available on our Services page: <strong>Video Object Tracking (MOT)</strong> · <strong>Polygon Segmentation</strong> · <strong>Keypoints &amp; Pose</strong> · <strong>Industrial Safety &amp; PPE</strong></span>
+        <a href="services.html">See full catalog →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY HUMAN VISION -->
+  <section id="why-us" class="optics-band">
+    <div class="wrap hardware-showcase">
+      <div class="hardware-frame">
+        <img src="assets/studio-ai-camera.jpg" alt="Optical surveillance camera hardware">
+        <span class="hw-chip c1">VOXEL51 QA · VERIFIED</span>
+        <span class="hw-chip c2">NDA · ZERO RETENTION</span>
+      </div>
+      <div>
+        <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
+        <h2>A focused annotation team built around real camera footage</h2>
+        <p class="optics-lead">Our team comes from live video monitoring operations. We understand the edge cases that break vision models in production: night IR glare, partial occlusion, motion blur, oblique plates, and crowded frames.</p>
+        <ul class="why-list">
+          <li><span class="num">01</span><div><h4>Domain expertise</h4><p>Annotators trained specifically on surveillance, traffic, ALPR, and retail camera scenarios.</p></div></li>
+          <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch goes through multi-stage review and Voxel51 auditing with accuracy metrics reported alongside delivery.</p></div></li>
+          <li><span class="num">03</span><div><h4>Fast and direct</h4><p>Rapid guideline iterations and 48-hour pilot turnaround. You communicate directly with the founder.</p></div></li>
+          <li><span class="num">04</span><div><h4>Proven production delivery</h4><p>Actively delivering verified object detection datasets for a US-based AI video surveillance company.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QA PIPELINE -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Workflow &amp; QA Pipeline</span>
+        <h2>A clear four-stage process with QA built in</h2>
+        <p>From your class taxonomy to a verified, training-ready export without hidden handoffs.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><h3>Scope &amp; guidelines</h3><p>We review sample frames, align on class definitions, edge cases, occlusion rules, and export format.</p></div>
+        <div class="step"><h3>Free 200-image pilot</h3><p>We label a sample batch, measure accuracy and throughput, and review edge cases together before production.</p></div>
+        <div class="step"><h3>Annotate &amp; review</h3><p>Trained annotators label frames, senior reviewers inspect boxes and attributes, and rejected labels are reworked immediately.</p></div>
+        <div class="step"><h3>Voxel51 QA &amp; deliver</h3><p>Final patch-level QA in Voxel51 (FiftyOne) followed by clean YOLO, COCO JSON, or VOC delivery with an accuracy report.</p></div>
+      </div>
+      <div class="qa-note"><strong>Three-stage QA:</strong> Annotator → Senior Reviewer → Voxel51 FiftyOne Audit. Errors are caught and fixed before delivery, never after.</div>
+    </div>
+  </section>
+
+  <!-- TOOLS & FORMATS -->
+  <section id="tools-section">
+    <div class="wrap split">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Tools &amp; Formats</span>
+        <h2>Plugs directly into your ML stack</h2>
+        <p>We work inside your annotation tool or ours, and export in the exact schema your training code consumes.</p>
+      </div>
+      <div>
+        <div class="tool-group">
+          <h4>Annotation &amp; QA Platforms</h4>
+          <div class="tags"><span class="tag">CVAT</span><span class="tag">Label Studio</span><span class="tag">Voxel51 (FiftyOne)</span><span class="tag">Client In-House Tools</span></div>
+        </div>
+        <div class="tool-group">
+          <h4>Export Formats</h4>
+          <div class="tags"><span class="tag">YOLO .txt</span><span class="tag">COCO JSON</span><span class="tag">Pascal VOC XML</span><span class="tag">MOT .txt</span><span class="tag">CSV Metadata</span></div>
+        </div>
+        <div class="tool-group" style="margin-bottom:0">
+          <h4>Data Modalities</h4>
+          <div class="tags"><span class="tag">CCTV &amp; Security Video</span><span class="tag">Traffic &amp; ALPR Feeds</span><span class="tag">Retail Cameras</span><span class="tag">Night / IR Imagery</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA SECURITY -->
+  <section id="security">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Data Security</span>
+        <h2>Built for sensitive footage and strict NDAs</h2>
+        <p>Client datasets are isolated, access-controlled, and purged on project completion.</p>
+      </div>
+      <div class="sec-grid">
+        <div class="sec-item"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><p>Mutual NDA signed prior to file transfer, plus individual team confidentiality agreements</p></div>
+        <div class="sec-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><p>Role-based project logins revoked immediately when a batch closes</p></div>
+        <div class="sec-item"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p>Zero personal devices, USB drives, or unmanaged cloud storage for client data</p></div>
+        <div class="sec-item"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg><p>Complete deletion of local working copies at project completion with written confirmation</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT CTA -->
+  <section>
+    <div class="wrap">
+      <div class="pilot">
+        <div>
+          <h2>Evaluate our accuracy with a free 200-image pilot</h2>
+          <p>Share a sample batch and your labeling guide. We'll return verified labels with a Voxel51 QA summary so you can inspect our quality before committing.</p>
+        </div>
+        <div class="nav-actions">
+          <a href="services.html" class="btn">View Services</a>
+          <a href="#contact" class="btn">Request a pilot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Contact</span>
+        <h2>Let's talk about your dataset</h2>
+        <p>Tell us about your camera data, classes, or QA needs. You'll hear back directly from the founder within one business day.</p>
+        <div class="contact-line"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Shaan Bishwas, Founder</div>
+        <div class="contact-line"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:shaan@humanvisionai.com">shaan@humanvisionai.com</a></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Raipur, Chhattisgarh, India</div>
+      </div>
+
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+        <div class="row">
+          <div><label for="name">Name</label><input id="name" name="name" required></div>
+          <div><label for="email">Work email</label><input id="email" type="email" name="email" required></div>
+        </div>
+        <div class="row">
+          <div><label for="company">Company</label><input id="company" name="company"></div>
+          <div><label for="type">I'm interested in</label>
+            <select id="type" name="interest">
+              <option>Free 200-image pilot</option>
+              <option>Image annotation (Bounding boxes)</option>
+              <option>Vehicle classification</option>
+              <option>Object &amp; person attributes</option>
+              <option>Face data annotation</option>
+              <option>LPR / License plate OCR</option>
+              <option>Voxel51 QA &amp; model evaluation</option>
+              <option>Video tracking / Segmentation / Pose</option>
+            </select>
+          </div>
+        </div>
+        <div><label for="msg">About your project</label><textarea id="msg" name="message" placeholder="Data type, approximate volume, target classes, format (YOLO / COCO), timeline…"></textarea></div>
+        <button type="submit" class="btn">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <a href="#top" class="footer-logo-pill" aria-label="Human Vision">
+        <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo">
+      </a>
+      <span>Computer vision data annotation &amp; Voxel51 QA · Raipur, India</span>
+      <span>© 2026 Human Vision</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

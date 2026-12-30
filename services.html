@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | Human Vision — Interactive 3D Vision AI &amp; Data Annotation Studio</title>
-  <meta name="description" content="Explore Human Vision's computer vision annotation services interactively with mouse-controlled Before/After 3D inspection: Image Annotation, Vehicle Classification, Object Attributes, Face Data, LPR OCR, and Voxel51 FiftyOne QA.">
+  <title>Services | Human Vision — Computer Vision Data Annotation &amp; QA</title>
+  <meta name="description" content="Computer vision annotation services by Human Vision: Image Annotation, Vehicle Classification, Object Attributes, Face Data, LPR OCR, Video Tracking, Segmentation, Keypoints, PPE, and Voxel51 FiftyOne QA.">
   <link rel="icon" id="site-favicon" type="image/svg+xml" href="human_vision_logo/day/human-vision-logo.svg">
   <script>
     (function(){try{if(localStorage.getItem('hv-theme')==='dark'){document.documentElement.dataset.theme='dark';}}catch(e){}})();
@@ -17,10 +17,9 @@
 </head>
 <body>
 
-  <!-- Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Consistent Human Vision Header -->
+  <!-- Consistent Clean Header -->
   <header>
     <div class="wrap nav">
       <div class="nav-brand">
@@ -30,10 +29,10 @@
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="services.html" class="is-active">Services 3D</a></li>
-        <li><a href="#studio">Before / After Lab</a></li>
-        <li><a href="#catalog">All 10 Services</a></li>
-        <li><a href="#ecosystem">Tools &amp; QA</a></li>
+        <li><a href="services.html" class="is-active">Services</a></li>
+        <li><a href="index.html#why-us">Why Us</a></li>
+        <li><a href="index.html#process">QA Pipeline</a></li>
+        <li><a href="index.html#security">Security</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
@@ -48,228 +47,83 @@
     </div>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
       <a href="index.html">Home</a>
-      <a href="services.html">Services 3D</a>
-      <a href="#studio">Before / After Lab</a>
-      <a href="#catalog">All 10 Services</a>
-      <a href="#ecosystem">Tools &amp; QA</a>
+      <a href="services.html">Services</a>
+      <a href="index.html#why-us">Why Us</a>
+      <a href="index.html#process">QA Pipeline</a>
+      <a href="index.html#security">Security</a>
       <a href="index.html#contact">Contact</a>
       <a href="index.html#contact" class="btn mobile-cta">Request a free 200-image pilot</a>
     </nav>
   </header>
 
-  <!-- 3D HOLOGRAPHIC SERVICES HERO -->
-  <div class="svc-hero-band" id="top">
-    <div class="hero-bg-wrap" aria-hidden="true">
-      <img src="assets/hero-ribbons-3d.jpg" alt="" class="hero-bg-img">
-      <div class="hero-bg-fade"></div>
-    </div>
-
-    <div class="hero">
-      <div class="wrap svc-hero-grid">
-        <div>
-          <span class="eyebrow"><span class="pulse-dot"></span>Interactive 3D Services Studio</span>
-          <h1>Raw pixels in. <span>Verified AI datasets</span> out.</h1>
-          <p class="lead">Drag, sweep, or shine an AI X-Ray lens with your mouse across every Human Vision annotation service — from bounding boxes, vehicle classification, person attributes, faces &amp; LPR OCR to Voxel51 (FiftyOne) QA.</p>
-          <div class="hero-ctas">
-            <a href="#studio" class="btn">Try Before / After Studio ↓</a>
-            <a href="#catalog" class="btn btn-ghost">Browse All 10 Categories</a>
-          </div>
-          <div class="svc-hero-pills">
-            <span class="svc-metric-pill"><span class="dot"></span>10 Categorized Services</span>
-            <span class="svc-metric-pill c-sky"><span class="dot"></span>Live Mouse Before / After</span>
-            <span class="svc-metric-pill c-mint"><span class="dot"></span>99.6% Voxel51 QA SLA</span>
-            <span class="svc-metric-pill c-indigo"><span class="dot"></span>YOLO · COCO JSON · VOC</span>
-          </div>
-        </div>
-
-        <!-- 3D Holographic Annotation Layer Stack (Three.js) -->
-        <div class="stage-shell svc-stage-shell" id="svc-hero-shell">
-          <canvas id="svc-hero-3d" aria-label="Interactive 3D Holographic Computer Vision Pipeline Layers"></canvas>
-          <div class="hud-overlay">
-            <div class="hud-topbar">
-              <span class="hud-status"><span class="pulse-dot"></span><span id="svc-3d-mode-text">3D PIPELINE: EXPLODED LAYERS</span></span>
-              <span id="svc-3d-telemetry">4 LAYERS · 60FPS</span>
-            </div>
-            <div class="hud-controls">
-              <div class="mode-pills" role="group" aria-label="3D Layer View Modes">
-                <button type="button" class="mode-btn active" data-stack="exploded">Exploded 3D</button>
-                <button type="button" class="mode-btn" data-stack="compact">Fused Stack</button>
-                <button type="button" class="mode-btn" data-stack="scan">Optical Scan</button>
-              </div>
-              <span class="hud-hint">Move mouse · Drag to orbit 3D</span>
-            </div>
-          </div>
-        </div>
+  <!-- CLEAN EXECUTIVE SERVICES HEADER -->
+  <section class="svc-page-hero" id="top">
+    <div class="wrap">
+      <div class="svc-hero-content">
+        <span class="eyebrow">Annotation &amp; QA Capabilities</span>
+        <h1>Computer vision services built for <span>production accuracy</span></h1>
+        <p class="lead">Every dataset is labeled by domain-trained specialists, audited with Voxel51 (FiftyOne), and delivered in clean YOLO, COCO JSON, or Pascal VOC schemas. Move your cursor across any image sample to compare raw frames against verified annotations.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- STICKY CATEGORY FILTER BAR -->
+  <div class="svc-filter-bar" id="filter-bar">
+    <div class="wrap svc-filter-inner">
+      <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Filter services by category">
+        <button type="button" class="cat-tab active" data-cat="all">All Services <span class="count">10</span></button>
+        <button type="button" class="cat-tab" data-cat="detection">Detection &amp; Tracking <span class="count">3</span></button>
+        <button type="button" class="cat-tab" data-cat="mobility">Mobility &amp; LPR <span class="count">2</span></button>
+        <button type="button" class="cat-tab" data-cat="people">People &amp; Safety <span class="count">4</span></button>
+        <button type="button" class="cat-tab" data-cat="qa">QA &amp; Evaluation <span class="count">1</span></button>
+      </div>
+      <span class="svc-filter-meta">Hover images to compare Raw vs Labeled</span>
     </div>
   </div>
 
-  <!-- FLAGSHIP INTERACTIVE MOUSE BEFORE / AFTER 3D STUDIO -->
-  <section id="studio">
+  <!-- SIDE-BY-SIDE EDITORIAL SERVICES SHOWCASE -->
+  <main class="svc-main">
     <div class="wrap">
-      <div class="studio-header">
-        <div class="section-head">
-          <span class="eyebrow"><span class="pulse-dot"></span>Hands-On Visual Inspection</span>
-          <h2>Interactive Before / After Studio</h2>
-          <p>Choose any service below, then move or drag your mouse across the frame to compare raw imagery against Human Vision's pixel-tight annotations, structured attributes, and YOLO/JSON exports.</p>
-        </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="cat-tabs" id="studio-cat-tabs" role="tablist" aria-label="Service categories">
-          <button type="button" class="cat-tab active" data-cat="all">All Services <span class="count">10</span></button>
-          <button type="button" class="cat-tab" data-cat="detection">Core Detection <span class="count">3</span></button>
-          <button type="button" class="cat-tab" data-cat="mobility">Mobility &amp; LPR <span class="count">2</span></button>
-          <button type="button" class="cat-tab" data-cat="people">People &amp; Safety <span class="count">4</span></button>
-          <button type="button" class="cat-tab" data-cat="qa">QA &amp; Evaluation <span class="count">1</span></button>
-        </div>
-      </div>
-
-      <!-- Service Selector Pills (Populated by JS) -->
-      <div class="svc-selector-bar" id="svc-selector-bar" role="group" aria-label="Select annotation service"></div>
-
-      <!-- Split Interactive Workspace -->
-      <div class="studio-workspace">
-        <!-- LEFT: Interactive 3D Before / After Viewport -->
-        <div class="studio-viewport-card">
-          <div class="vp-toolbar">
-            <div class="vp-mode-group" role="group" aria-label="Inspection view modes">
-              <button type="button" class="vp-mode-btn active" data-vmode="split">◧ Split Wipe</button>
-              <button type="button" class="vp-mode-btn" data-vmode="lens">◎ X-Ray Lens</button>
-              <button type="button" class="vp-mode-btn" data-vmode="tilt">❖ 3D Layer Tilt</button>
-            </div>
-            <div class="vp-right-tools">
-              <label class="hover-follow-toggle" title="Sweep Before/After automatically as you move your mouse">
-                <input type="checkbox" id="mouse-follow-chk" checked>
-                <span>Mouse Hover Wipe</span>
-              </label>
-              <button type="button" id="vp-reset-btn" class="vp-reset-btn">Center 50%</button>
-            </div>
-          </div>
-
-          <!-- Interactive Stage -->
-          <div class="ba-stage-wrap">
-            <div class="ba-stage mode-split" id="ba-stage" aria-label="Interactive Before and After Vision Annotation Stage">
-              <img id="ba-img" class="ba-img" src="" alt="Raw input frame for computer vision annotation">
-              <canvas id="ba-canvas-before" class="ba-canvas-before"></canvas>
-              <div class="ba-after-layer" id="ba-after-layer">
-                <canvas id="ba-canvas-after" class="ba-canvas-after"></canvas>
-              </div>
-
-              <!-- Split Wipe Divider & Handle -->
-              <div class="ba-divider" id="ba-divider">
-                <div class="ba-handle" aria-hidden="true">◀▶</div>
-              </div>
-
-              <!-- Optical X-Ray Lens Ring -->
-              <div class="ba-lens-ring" id="ba-lens-ring" aria-hidden="true"></div>
-
-              <!-- Dynamic Before / After Corner Badges -->
-              <span class="ba-corner-tag before" id="ba-tag-before">BEFORE · RAW IMAGE</span>
-              <span class="ba-corner-tag after" id="ba-tag-after">AFTER · HUMAN VISION LABELED</span>
-            </div>
-          </div>
-
-          <!-- Voxel51 / FiftyOne QA Metrics Ribbon (Shown when QA service is active) -->
-          <div class="qa-metrics-bar" id="qa-metrics-bar">
-            <div class="qa-stat"><span>Before QA · Draft mAP</span><strong class="is-bad">71.4%</strong></div>
-            <div class="qa-stat"><span>After FiftyOne QA · mAP</span><strong class="is-good">99.6%</strong></div>
-            <div class="qa-stat"><span>Mean IoU Gain</span><strong class="is-good">+22.8%</strong></div>
-            <div class="qa-stat"><span>Errors Resolved</span><strong>4 / 4 Fixed</strong></div>
-          </div>
-
-          <!-- Class Filter Chips & Instruction Hint -->
-          <div class="vp-footer">
-            <div class="class-filter-pills" id="class-filter-pills"></div>
-            <span class="vp-hint" id="vp-hint">Move cursor across frame to compare Before / After</span>
-          </div>
-        </div>
-
-        <!-- RIGHT: Live Object Inspector & YOLO / COCO JSON Output -->
-        <aside class="studio-inspector" aria-label="Live annotation inspector">
-          <div class="insp-head">
-            <div class="insp-badges">
-              <span class="insp-cat-badge" id="insp-cat">CORE DETECTION</span>
-              <span class="insp-sla" id="insp-sla">99.6% IoU SLA</span>
-            </div>
-            <h3 id="insp-title">Image Annotation</h3>
-            <p id="insp-desc"></p>
-          </div>
-
-          <div class="insp-tabs" role="tablist">
-            <button type="button" class="insp-tab active" data-itab="objects">Objects (<span id="insp-count">0</span>)</button>
-            <button type="button" class="insp-tab" data-itab="json">COCO JSON</button>
-            <button type="button" class="insp-tab" data-itab="yolo">YOLO .txt</button>
-          </div>
-
-          <div class="insp-body" id="insp-body"></div>
-
-          <div class="insp-foot">
-            <div class="insp-formats" id="insp-formats"></div>
-            <a href="index.html#contact" class="btn" id="insp-cta">Pilot This Service →</a>
-          </div>
-        </aside>
-      </div>
+      <div class="svc-rows" id="svc-rows"></div>
     </div>
-  </section>
+  </main>
 
-  <!-- ALL 10 CATEGORIZED SERVICES — INTERACTIVE 3D BEFORE/AFTER GALLERY -->
-  <section id="catalog">
-    <div class="wrap">
-      <div class="catalog-toolbar">
-        <div class="section-head">
-          <span class="eyebrow">Complete Service Taxonomy</span>
-          <h2>All 10 Vision AI Services at a Glance</h2>
-          <p>Hover or drag across any card below for an instant mini Before / After preview, or launch it into the full studio to inspect JSON/YOLO exports and attributes.</p>
-        </div>
-        <div class="cat-tabs" id="catalog-cat-tabs" role="tablist" aria-label="Filter service cards">
-          <button type="button" class="cat-tab active" data-cat="all">All <span class="count">10</span></button>
-          <button type="button" class="cat-tab" data-cat="detection">Core Detection <span class="count">3</span></button>
-          <button type="button" class="cat-tab" data-cat="mobility">Mobility &amp; LPR <span class="count">2</span></button>
-          <button type="button" class="cat-tab" data-cat="people">People &amp; Safety <span class="count">4</span></button>
-          <button type="button" class="cat-tab" data-cat="qa">QA &amp; Evaluation <span class="count">1</span></button>
-        </div>
-      </div>
-
-      <div class="catalog-grid" id="catalog-grid"></div>
-    </div>
-  </section>
-
-  <!-- ENTERPRISE ECOSYSTEM, INDUSTRY APPLICATIONS & TOOLING -->
+  <!-- INDUSTRY APPLICATIONS & PIPELINE READINESS -->
   <section id="ecosystem">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow dark"><span class="pulse-dot"></span>Built for Production ML Pipelines</span>
-        <h2>Where our labeled datasets power real AI</h2>
-        <p>Whether you train YOLO detectors, ALPR OCR models, retail analytics, or audit ground-truth datasets inside Voxel51 FiftyOne, our workflow plugs straight into your stack.</p>
+        <span class="eyebrow dark"><span class="pulse-dot"></span>Industries &amp; Pipelines</span>
+        <h2>Where our labeled data runs in production</h2>
+        <p>Structured annotations engineered for real-world camera angles, lighting shifts, occlusion, and strict evaluation SLAs.</p>
       </div>
 
       <div class="eco-grid">
         <div class="eco-card">
           <div class="eco-kicker">01 · Mobility &amp; Traffic</div>
           <h3>Smart Cities &amp; ALPR</h3>
-          <p>Multi-lane traffic detection, vehicle make/model/color classification, and high-accuracy license plate OCR across toll, parking, and dashcam feeds.</p>
+          <p>Multi-lane traffic detection, vehicle make/model/color classification, and high-precision license plate OCR across toll, parking, and highway feeds.</p>
           <div class="eco-chips">
             <span class="eco-chip">LPR OCR</span>
-            <span class="eco-chip">Make/Color</span>
-            <span class="eco-chip">MOT IDs</span>
+            <span class="eco-chip">Make / Color</span>
+            <span class="eco-chip">MOT Tracking</span>
           </div>
         </div>
 
         <div class="eco-card">
           <div class="eco-kicker">02 · Security &amp; Retail</div>
-          <h3>People &amp; Attribute AI</h3>
-          <p>Granular pedestrian clothing, accessories, facial head-pose angles, masked/blurry faces, and crowd behavior tracking for CCTV &amp; retail vision.</p>
+          <h3>People &amp; Biometrics</h3>
+          <p>Person clothing and accessory attributes, head-pose angles, masked/blurry faces, and dwell/footfall tracking for CCTV and retail analytics.</p>
           <div class="eco-chips">
             <span class="eco-chip">Clothing Tags</span>
             <span class="eco-chip">Head Pose</span>
-            <span class="eco-chip">Masks &amp; Blur</span>
+            <span class="eco-chip">Masked Faces</span>
           </div>
         </div>
 
         <div class="eco-card">
           <div class="eco-kicker">03 · Industrial &amp; Edge</div>
           <h3>Safety PPE &amp; Pose</h3>
-          <p>Hard hat, hi-vis vest, restricted-zone compliance, and 17-point skeletal keypoints for factory safety, ergonomics, and sports analytics.</p>
+          <p>Hard hat, hi-vis vest, protective eyewear compliance, and body skeleton keypoints for factory safety, ergonomics, and sports analytics.</p>
           <div class="eco-chips">
             <span class="eco-chip">PPE Audit</span>
             <span class="eco-chip">Keypoints</span>
@@ -278,13 +132,13 @@
         </div>
 
         <div class="eco-card">
-          <div class="eco-kicker">04 · MLOps &amp; QA</div>
-          <h3>Voxel51 FiftyOne Audits</h3>
-          <p>Post-annotation QA, model prediction vs. ground-truth evaluation, confusion-matrix error reporting, and re-labeling before production training.</p>
+          <div class="eco-kicker">04 · MLOps &amp; Auditing</div>
+          <h3>Voxel51 FiftyOne QA</h3>
+          <p>Patch-level post-annotation audits, model prediction vs ground-truth evaluation, false-positive/false-negative triage, and mAP reporting.</p>
           <div class="eco-chips">
-            <span class="eco-chip">Voxel51</span>
+            <span class="eco-chip">Voxel51 Patches</span>
             <span class="eco-chip">IoU / mAP</span>
-            <span class="eco-chip">YOLO / JSON</span>
+            <span class="eco-chip">YOLO / COCO</span>
           </div>
         </div>
       </div>
@@ -296,27 +150,27 @@
     <div class="wrap">
       <div class="pilot">
         <div>
-          <h2>Test our precision with a free 200-image pilot</h2>
-          <p>Share your camera frames and class taxonomy across any of our 10 services. We'll deliver verified YOLO/COCO labels plus a Voxel51 QA accuracy report within 48 hours.</p>
+          <h2>Start with a free 200-image pilot</h2>
+          <p>Send a sample batch and your guideline across any service above. We return verified YOLO/COCO labels and a Voxel51 QA summary within 48 hours.</p>
         </div>
         <div class="nav-actions">
-          <a href="index.html#contact" class="btn">Start Free Pilot →</a>
+          <a href="index.html#contact" class="btn">Request Free Pilot →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONSISTENT DEEP-NAVY FOOTER -->
+  <!-- CONSISTENT FOOTER -->
   <footer>
     <div class="wrap foot">
       <a href="index.html" class="footer-logo-pill" aria-label="Human Vision">
         <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo">
       </a>
-      <span>Data annotation &amp; Voxel51 QA for Vision AI · Sample scenes: original studio renders &amp; open-licensed CC0/CC-BY/Apache-2.0 photography</span>
+      <span>Computer vision data annotation &amp; Voxel51 QA · Raipur, India</span>
       <span>© 2026 Human Vision</span>
     </div>
   </footer>
 
-  <script type="module" src="js/services-3d.js"></script>
+  <script type="module" src="js/services-page.js"></script>
 </body>
 </html>
