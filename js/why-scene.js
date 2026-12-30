@@ -1124,7 +1124,6 @@ export function initWhyScene() {
     selected: 'floating_car',
     driverExited: false,
     exitProgress: 0,
-    speedMode: 'cruise', // 'cruise' | 'fast' | 'hover'
     carColorName: 'Expedition Blue',
     hoodieColorName: 'Emerald Green',
   };
@@ -1241,12 +1240,8 @@ export function initWhyScene() {
   function toggleDriverExit() {
     state.driverExited = !state.driverExited;
     if (state.driverExited) {
-      state.speedMode = 'hover';
-      document.querySelectorAll('.hp-speed-btn').forEach((b) => b.classList.toggle('active', b.dataset.speed === 'hover'));
       selectEntity('driver', true);
     } else {
-      state.speedMode = 'cruise';
-      document.querySelectorAll('.hp-speed-btn').forEach((b) => b.classList.toggle('active', b.dataset.speed === 'cruise'));
       selectEntity('floating_car', true);
     }
   }
@@ -1254,8 +1249,6 @@ export function initWhyScene() {
   function selectEntity(id, focusCam = true) {
     if (id === 'driver' && !state.driverExited) {
       state.driverExited = true;
-      state.speedMode = 'hover';
-      document.querySelectorAll('.hp-speed-btn').forEach((b) => b.classList.toggle('active', b.dataset.speed === 'hover'));
     }
     state.selected = id;
     if (focusCam && CAM_PRESETS[id]) {
@@ -1293,18 +1286,6 @@ export function initWhyScene() {
       document.querySelectorAll('.hp-light-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       applyLighting(btn.dataset.light);
-    });
-  });
-
-  document.querySelectorAll('.hp-speed-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.hp-speed-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.speedMode = btn.dataset.speed;
-      if (state.speedMode !== 'hover' && state.driverExited) {
-        state.driverExited = false;
-        updateHUDText();
-      }
     });
   });
 
@@ -1365,6 +1346,11 @@ export function initWhyScene() {
   resize();
   window.addEventListener('resize', resize);
 
+  // Hide dust plumes & speed streaks — vehicle is cleanly parked/stationary!
+  dustSprites.forEach((sp) => { sp.visible = false; });
+  streaks.visible = false;
+
+  // Slightly hide headlight cones' intensity so parked scene looks calm & realistic
   updateHUDText();
 
   const clock = new THREE.Clock();
@@ -1376,136 +1362,58 @@ export function initWhyScene() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
 
-    const speedMul = state.speedMode === 'fast' ? 2.4 : (state.speedMode === 'cruise' ? 1.0 : 0.0);
+    // 1. Stationary parked SUV (zero illogical road scrolling, zero spinning wheels, zero bounce!)
+    suv.root.position.y = 0;
+    suv.bodyBounce.position.y = 0;
+    suv.bodyBounce.rotation.set(0, 0, 0);
 
-    // 1. Scroll asphalt, lane dashes & streetlamps for genuine high-speed cinematic motion!
-    if (speedMul > 0) {
-      asphaltTex.offset.x += dt * 0.72 * speedMul;
-      asphaltBump.offset.x += dt * 0.72 * speedMul;
-      laneDashes.forEach((d) => {
-        d.position.x -= dt * 7.8 * speedMul;
-        if (d.position.x < -36) d.position.x += 74.8;
-      });
-      streetLamps.forEach((l) => {
-        l.position.x -= dt * 7.8 * speedMul;
-        if (l.position.x < -34) l.position.x += 77;
-      });
-    }
-
-    // 2. Spin wheels + dynamic suspension bounce & subtle roll + float hover!
-    suv.wheels.forEach((w) => {
-      w.rotation.z -= dt * 8.5 * speedMul;
-    });
-    sedan.wheels.forEach((w) => {
-      w.rotation.z += dt * 6.5 * Math.max(0.4, speedMul);
-    });
-    if (state.speedMode === 'hover') {
-      suv.root.position.y = 0.28 + Math.sin(t * 2.1) * 0.06;
-      suv.bodyBounce.position.y = 0;
-      suv.bodyBounce.rotation.z = Math.sin(t * 1.4) * 0.01;
-    } else {
-      suv.root.position.y = 0;
-      suv.bodyBounce.position.y = Math.sin(t * (7 + speedMul * 4)) * 0.024 * (speedMul > 1.5 ? 1.5 : 1);
-      suv.bodyBounce.rotation.z = Math.sin(t * 5.2) * 0.012;
-      suv.bodyBounce.rotation.x = Math.cos(t * 4.1) * 0.008;
-    }
-
-    // Live waving crimson whip flag!
+    // Gentle wind breeze on the rooftop flag only
     const fArr = suv.flagMesh.geometry.attributes.position.array;
     const fBase = suv.flagBasePos;
-    const waveSpeed = 8 + speedMul * 12;
     for (let i = 0; i < fArr.length; i += 3) {
       const bx = fBase[i];
       const by = fBase[i + 1];
-      const amp = Math.abs(bx) * (0.10 + speedMul * 0.05);
-      fArr[i + 2] = Math.sin(bx * 10 + t * waveSpeed + by * 4) * amp;
+      const amp = Math.abs(bx) * 0.06;
+      fArr[i + 2] = Math.sin(bx * 8 + t * 3.8 + by * 3) * amp;
     }
     suv.flagMesh.geometry.attributes.position.needsUpdate = true;
 
-    // 3. Door swing + Driver smooth exit/board animation
+    // 2. Door swing + Driver smooth exit/board animation
     const targetExit = state.driverExited ? 1 : 0;
     state.exitProgress += (targetExit - state.exitProgress) * 0.07;
     const targetDoor = state.driverExited ? 1.08 : Math.max(0, state.exitProgress * 1.15);
     suv.doorPivot.rotation.y += (targetDoor - suv.doorPivot.rotation.y) * 0.10;
 
-    const baseSY = suv.root.position.y + suv.bodyBounce.position.y;
-    const inX = -0.35, inY = baseSY + 0.34, inZ = 0.90;
+    const inX = -0.35, inY = 0.34, inZ = 0.90;
     const outX = 0.25, outY = 0.01, outZ = 2.45;
     driver.group.position.set(
       inX + (outX - inX) * state.exitProgress,
       inY + (outY - inY) * state.exitProgress,
       inZ + (outZ - inZ) * state.exitProgress
     );
-    const walkAmp = Math.abs(targetExit - state.exitProgress) > 0.03 ? Math.sin(t * 12) * 0.36 : 0;
+    const walkAmp = Math.abs(targetExit - state.exitProgress) > 0.03 ? Math.sin(t * 10) * 0.32 : 0;
     driver.limbs.legL.rotation.x = walkAmp;
     driver.limbs.legR.rotation.x = -walkAmp;
-    driver.limbs.armL.rotation.x = -walkAmp * 0.65;
-    driver.limbs.armR.rotation.x = walkAmp * 0.65;
+    driver.limbs.armL.rotation.x = -walkAmp * 0.6;
+    driver.limbs.armR.rotation.x = walkAmp * 0.6;
 
-    // 4. Pedestrian subtle crosswalk walk
-    const pz = -0.4 + Math.sin(t * 0.72) * 0.78;
-    pedestrian.group.position.z = pz;
-    pedestrian.group.rotation.y = Math.cos(t * 0.72) > 0 ? 0 : Math.PI;
-    const pStr = Math.sin(t * 3.5) * 0.30;
-    pedestrian.limbs.legL.rotation.x = pStr;
-    pedestrian.limbs.legR.rotation.x = -pStr;
-    pedestrian.limbs.armL.rotation.x = -pStr * 0.5;
-    pedestrian.limbs.armR.rotation.x = pStr * 0.5;
+    // 3. Pedestrian standing calmly at crosswalk (gentle breathing head sway)
+    pedestrian.group.position.set(4.6, 0, -0.4);
+    pedestrian.group.rotation.y = 0;
+    pedestrian.limbs.headG.rotation.y = Math.sin(t * 0.7) * 0.14;
 
-    // 5. Secondary traffic sedan cruise
-    sedan.group.position.x = 1.2 + Math.sin(t * 0.55) * 2.4;
+    // 4. Secondary traffic sedan parked neatly in opposite lane
+    sedan.group.position.x = 1.2;
 
-    // 6. Volumetric Rear-Tire Dust Plumes!
-    dustSprites.forEach((sp) => {
-      const u = sp.userData;
-      if (speedMul <= 0.01) {
-        sp.material.opacity *= 0.9;
-        return;
-      }
-      u.age += dt * (0.85 + speedMul * 0.45);
-      if (u.age >= u.life) {
-        u.age = 0;
-        sp.position.set(
-          suv.root.position.x - 1.48 - Math.random() * 0.35,
-          0.22 + Math.random() * 0.14,
-          suv.root.position.z + u.side + (Math.random() - 0.5) * 0.25
-        );
-      }
-      const prog = u.age / u.life;
-      sp.position.x += u.vx * dt * speedMul;
-      sp.position.y += u.vy * dt;
-      sp.position.z += u.vz * dt;
-      const sc = u.scaleBase * (0.8 + prog * 2.5);
-      sp.scale.set(sc, sc * 0.85, 1);
-      sp.material.opacity = Math.sin(prog * Math.PI) * (state.speedMode === 'fast' ? 0.38 : 0.22);
-    });
-
-    // 7. Motion-Blur Speed Streaks!
-    const sAttr = streakGeo.attributes.position.array;
-    streakMat.opacity = state.speedMode === 'fast' ? 0.48 : (state.speedMode === 'cruise' ? 0.18 : 0.0);
-    for (let i = 0; i < streakCount; i++) {
-      const m = streakMeta[i];
-      if (speedMul > 0) {
-        m.x -= m.spd * dt * speedMul * 1.4;
-        if (m.x < -16) m.x = 16;
-      }
-      const stretch = m.len * (0.8 + speedMul * 0.7);
-      const k = i * 6;
-      sAttr[k] = m.x;           sAttr[k + 1] = m.y; sAttr[k + 2] = m.z;
-      sAttr[k + 3] = m.x - stretch; sAttr[k + 4] = m.y; sAttr[k + 5] = m.z;
-    }
-    streakGeo.attributes.position.needsUpdate = true;
-
-    // 8. Smooth Damped Camera Orbit + subtle cinematic chase micro-shake in Fast mode
+    // 5. Smooth Damped Camera Orbit (zero camera shake!)
     curLook.lerp(targetLook, 0.07);
     curYaw += (targetYaw - curYaw) * 0.07;
     curPitch += (targetPitch - curPitch) * 0.07;
     curDist += (targetDist - curDist) * 0.07;
     const responsiveDist = camera.aspect < 1.2 ? curDist * 1.28 : curDist;
-    const shake = state.speedMode === 'fast' ? 0.025 : 0.0;
 
-    camera.position.x = curLook.x + Math.sin(curYaw) * Math.cos(curPitch) * responsiveDist + (Math.sin(t * 27) * shake);
-    camera.position.y = curLook.y + Math.sin(curPitch) * responsiveDist + 0.22 + (Math.cos(t * 31) * shake);
+    camera.position.x = curLook.x + Math.sin(curYaw) * Math.cos(curPitch) * responsiveDist;
+    camera.position.y = curLook.y + Math.sin(curPitch) * responsiveDist + 0.22;
     camera.position.z = curLook.z + Math.cos(curYaw) * Math.cos(curPitch) * responsiveDist;
     camera.lookAt(curLook);
 
