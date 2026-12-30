@@ -334,7 +334,7 @@ html[data-theme="dark"] .nav ul a.is-active {
   flex-shrink: 0;
 }
 
-/* ==================== VOXEL51 / FIFTYONE EVALUATION PATCHES WORKSPACE ==================== */
+/* ==================== QA EVALUATION PATCHES WORKSPACE ==================== */
 .v51-board {
   border-radius: 16px;
   overflow: hidden;

@@ -1,8 +1,8 @@
-import { initThemeToggle } from './annotations.js';
+import { initNavigation } from './common.js';
 import { SERVICES, buildCocoJson, buildYoloTxt } from './services-data.js';
 
-// Authentic Voxel51 FiftyOne Evaluation Patches data
-const VOXEL51_PATCHES = [
+// Patch-level QA Evaluation data (GT vs Model Predictions)
+const QA_PATCHES = [
   {
     id: 'p1', type: 'tp', badge: 'FIXED · TP', iou: 'IoU 0.61 → 0.98',
     img: 'assets/services/patches/patch_01_van_fixed.jpg',
@@ -46,7 +46,7 @@ const SERVICE_BULLETS = {
   'image-annotation': [
     'Pixel-tight 2D bounding boxes for vehicles, people, cyclists, and signage',
     'Consistent handling of distant, crowded, and partially occluded targets',
-    'Three-stage verification (Annotator → Reviewer → Voxel51 QA)',
+    'Three-stage verification (Annotator → Reviewer → Final QA Audit)',
     'Delivered ready to train in YOLO .txt, COCO JSON, or Pascal VOC',
   ],
   'vehicle-classification': [
@@ -74,7 +74,7 @@ const SERVICE_BULLETS = {
     'Handles multi-line motorcycle plates, glare, blur, and international formats',
   ],
   'qa-evaluation': [
-    'Post-annotation dataset auditing using Voxel51 (FiftyOne) patch views',
+    'Post-annotation dataset auditing via cropped object evaluation patches',
     'Evaluation of new CV model predictions directly against verified ground truth',
     'Systematic triage of False Positives, False Negatives, loose boxes, and class swaps',
     'Batch-level Precision, Recall, IoU, and mAP error reports before training',
@@ -266,9 +266,9 @@ function drawServiceOverlay(canvas, svc) {
 
 // ==================== BUILD SIDE-BY-SIDE EDITORIAL SERVICE ROWS ====================
 function buildVisualBlock(svc) {
-  // 1) VOXEL51 / FIFTYONE EVALUATION PATCHES UI
+  // 1) PATCH-LEVEL QA & MODEL EVALUATION UI
   if (svc.id === 'qa-evaluation') {
-    const patchesHtml = VOXEL51_PATCHES.map((p) => `
+    const patchesHtml = QA_PATCHES.map((p) => `
       <div class="v51-patch" data-ptype="${p.type}">
         <div class="v51-patch-img">
           <img src="${p.img}" alt="${p.title}" loading="lazy">
@@ -285,7 +285,7 @@ function buildVisualBlock(svc) {
     return `
       <div class="v51-board">
         <div class="v51-topbar">
-          <span class="v51-title"><span class="v51-dot"></span>VOXEL51 FIFTYONE · EVALUATION PATCHES</span>
+          <span class="v51-title"><span class="v51-dot"></span>QA AUDIT · EVALUATION PATCHES</span>
           <div class="v51-filters" role="group" aria-label="Filter QA patches">
             <button type="button" class="v51-filter-btn active" data-vfilter="all">All (6)</button>
             <button type="button" class="v51-filter-btn" data-vfilter="tp">TP (4)</button>
@@ -439,7 +439,7 @@ function initServicesPage() {
       redrawCallbacks.push(redraw);
     }
 
-    // Wire Voxel51 patch filters
+    // Wire QA patch filters
     const v51Board = row.querySelector('.v51-board');
     if (v51Board) {
       v51Board.querySelectorAll('.v51-filter-btn').forEach((btn) => {
@@ -507,7 +507,6 @@ function initServicesPage() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  try { initThemeToggle(); } catch (e) {}
-  try { initScrollProgress(); } catch (e) {}
+  try { initNavigation(); } catch (e) {}
   try { initServicesPage(); } catch (e) { console.error(e); }
 });

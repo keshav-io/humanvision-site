@@ -1540,15 +1540,87 @@ html[data-theme="dark"] .mobile-replay-btn {
   .intro-skip { bottom: 20px; right: 16px; }
 }
 
-/* ==================== FULL-SCREEN LABELED VIDEO HERO & CAPABILITIES ==================== */
+/* ==================== FULL-SCREEN SEAMLESS AERIAL VIDEO HERO & OVERLAY HEADER ==================== */
+header.header-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background: linear-gradient(180deg, rgba(2, 12, 36, 0.72) 0%, rgba(2, 12, 36, 0.16) 78%, rgba(2, 12, 36, 0) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+header.header-overlay .header-logo-badge {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 5px 12px;
+  border-radius: 10px;
+  transition: background 0.25s ease, padding 0.25s ease;
+}
+
+header.header-overlay .nav-logo-img {
+  height: 36px;
+}
+
+header.header-overlay .nav ul a {
+  color: rgba(240, 246, 255, 0.92);
+}
+
+header.header-overlay .nav ul a:hover {
+  color: #38bdf8;
+}
+
+header.header-overlay .menu-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+header.header-overlay .menu-toggle span {
+  background: #ffffff;
+}
+
+header.header-overlay.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom-color: var(--line);
+  box-shadow: 0 2px 16px rgba(0, 24, 80, 0.06);
+}
+
+header.header-overlay.is-scrolled .header-logo-badge {
+  background: transparent;
+  padding: 0;
+}
+
+header.header-overlay.is-scrolled .nav-logo-img {
+  height: 44px;
+}
+
+header.header-overlay.is-scrolled .nav ul a {
+  color: var(--muted);
+}
+
+header.header-overlay.is-scrolled .nav ul a:hover {
+  color: var(--blue);
+}
+
+header.header-overlay.is-scrolled .menu-toggle {
+  background: #f4f7fd;
+  border-color: var(--line-blue);
+}
+
+header.header-overlay.is-scrolled .menu-toggle span {
+  background: var(--navy);
+}
+
 .video-hero {
   position: relative;
-  min-height: clamp(560px, 82vh, 760px);
+  min-height: clamp(640px, 92vh, 860px);
   display: flex;
   align-items: center;
-  padding: 64px 0 72px;
+  padding: 132px 0 170px;
   overflow: hidden;
-  background: #030a1c;
+  background: #041230;
   color: #ffffff;
 }
 
@@ -1565,7 +1637,7 @@ html[data-theme="dark"] .mobile-replay-btn {
   object-fit: cover;
   object-position: center;
   display: block;
-  filter: contrast(1.04) saturate(1.08);
+  filter: contrast(1.03) saturate(1.08);
 }
 
 .video-hero-scrim {
@@ -1573,14 +1645,31 @@ html[data-theme="dark"] .mobile-replay-btn {
   inset: 0;
   background:
     linear-gradient(96deg,
-      rgba(2, 10, 30, 0.92) 0%,
-      rgba(3, 15, 44, 0.80) 42%,
-      rgba(3, 15, 44, 0.34) 72%,
-      rgba(3, 15, 44, 0.16) 100%),
+      rgba(2, 14, 44, 0.88) 0%,
+      rgba(4, 22, 64, 0.72) 40%,
+      rgba(6, 28, 78, 0.24) 70%,
+      rgba(6, 28, 78, 0.08) 100%),
     linear-gradient(180deg,
-      rgba(2, 10, 30, 0.32) 0%,
-      rgba(2, 10, 30, 0.08) 55%,
-      rgba(2, 10, 30, 0.65) 100%);
+      rgba(2, 14, 44, 0.45) 0%,
+      rgba(2, 14, 44, 0.06) 35%,
+      rgba(2, 14, 44, 0) 64%);
+}
+
+/* Deep silky multi-stop feather so the aerial video dissolves seamlessly into the white page below */
+.video-hero-blend-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 250px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(248, 251, 255, 0.28) 38%,
+    rgba(255, 255, 255, 0.74) 72%,
+    rgba(255, 255, 255, 0.96) 91%,
+    #ffffff 100%);
 }
 
 .video-hero-inner {
@@ -1598,10 +1687,10 @@ html[data-theme="dark"] .mobile-replay-btn {
 
 .video-hero h1 {
   font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: clamp(36px, 4.6vw, 58px);
-  line-height: 1.06;
+  font-size: clamp(38px, 4.8vw, 60px);
+  line-height: 1.05;
   font-weight: 700;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.6px;
   color: #ffffff;
   margin-bottom: 18px;
 }
@@ -1614,7 +1703,7 @@ html[data-theme="dark"] .mobile-replay-btn {
 }
 
 .video-hero p.lead {
-  color: #dbe8ff;
+  color: #e2eeff;
   font-size: 17.5px;
   line-height: 1.62;
   margin-bottom: 28px;
@@ -1622,15 +1711,15 @@ html[data-theme="dark"] .mobile-replay-btn {
 }
 
 .btn-video-ghost {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1.5px solid rgba(148, 197, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(186, 218, 255, 0.5);
   color: #ffffff;
   backdrop-filter: blur(8px);
   box-shadow: none;
 }
 
 .btn-video-ghost:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   border-color: #38bdf8;
 }
 
@@ -1639,7 +1728,7 @@ html[data-theme="dark"] .mobile-replay-btn {
   gap: 18px;
   margin-top: 28px;
   flex-wrap: wrap;
-  color: #c7dafc;
+  color: #d6e6ff;
   font-size: 12.5px;
   font-weight: 600;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -1652,37 +1741,23 @@ html[data-theme="dark"] .mobile-replay-btn {
   font-weight: 700;
 }
 
-.video-live-pill {
-  position: absolute;
-  right: 24px;
-  bottom: -44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: rgba(3, 12, 34, 0.78);
-  border: 1px solid rgba(56, 189, 248, 0.38);
-  color: #e0f2fe;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  backdrop-filter: blur(8px);
+/* KPI strip floats smoothly over the seamless white feather transition */
+.kpi-strip-blend {
+  position: relative;
+  z-index: 4;
+  margin-top: -78px;
+  padding: 0 0 36px;
+  background: transparent;
 }
 
-.video-live-pill .pulse-dot {
-  background: #34d399;
-}
-
-.kpi-strip-clean {
-  background: var(--bg-soft);
-  border-bottom: 1px solid var(--line);
-  padding: 26px 0;
+.kpi-strip-blend .kpi-card {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 34px rgba(0, 24, 80, 0.08);
 }
 
 section#capabilities {
-  background: var(--bg);
+  background: #ffffff;
+  padding-top: 46px;
 }
 
 .section-head-row {

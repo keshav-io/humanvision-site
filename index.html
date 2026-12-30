@@ -4,11 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Human Vision | Computer Vision Data Annotation &amp; QA</title>
-  <meta name="description" content="Human Vision delivers accurate computer vision annotation for object detection, vehicle classification, person attributes, face data, LPR OCR, and Voxel51 FiftyOne QA.">
+  <meta name="description" content="Human Vision delivers accurate computer vision annotation for object detection, vehicle classification, person attributes, face data, LPR OCR, and post-annotation QA.">
   <link rel="icon" id="site-favicon" type="image/svg+xml" href="human_vision_logo/day/human-vision-logo.svg">
-  <script>
-    (function(){try{if(localStorage.getItem('hv-theme')==='dark'){document.documentElement.dataset.theme='dark';}}catch(e){}})();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -16,13 +13,22 @@
 </head>
 <body>
 
+  <!-- Starting Vector SVG Logo Intro Animation (plays once on entry, no replay button) -->
+  <div id="logo-intro" class="logo-intro" role="dialog" aria-label="Human Vision logo intro animation">
+    <div class="intro-stage">
+      <img id="intro-svg-img" src="human_vision_logo/day/human-vision-logo-animation.svg" alt="Human Vision" class="intro-svg-full">
+    </div>
+    <button type="button" id="intro-skip" class="intro-skip">Skip →</button>
+  </div>
+
   <div class="scroll-progress" aria-hidden="true"></div>
 
-  <header>
+  <!-- Transparent-to-Solid Header Seamlessly Floating Over Full-Bleed Aerial Video -->
+  <header class="header-overlay">
     <div class="wrap nav">
       <div class="nav-brand">
-        <a href="index.html" class="logo-link-clean" aria-label="Human Vision Home">
-          <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo" class="nav-logo-img">
+        <a href="index.html" class="logo-link-clean header-logo-badge" aria-label="Human Vision Home">
+          <img src="human_vision_logo/day/human-vision-logo.svg" alt="Human Vision Logo" class="nav-logo-img">
         </a>
       </div>
       <ul>
@@ -34,9 +40,6 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle day or night mode" title="Switch Day / Night mode">
-          <span class="theme-icon">☾</span><span class="theme-text">Night</span>
-        </button>
         <a href="#contact" class="btn nav-cta">Request a pilot</a>
         <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span><span></span>
@@ -54,43 +57,39 @@
     </nav>
   </header>
 
-  <!-- FULL-SCREEN LOOPING LABELED COMPUTER VISION VIDEO HERO -->
+  <!-- SEAMLESS FULL-BLEED LOOPING AERIAL LABELED VIDEO HERO -->
   <section class="video-hero" id="top">
     <div class="video-hero-media" aria-hidden="true">
       <video id="hero-bg-video" class="video-hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero-labeled-poster.jpg">
         <source src="assets/hero-labeled-loop.mp4" type="video/mp4">
       </video>
       <div class="video-hero-scrim"></div>
+      <div class="video-hero-blend-bottom"></div>
     </div>
 
     <div class="wrap video-hero-inner">
       <div class="video-hero-copy">
         <span class="eyebrow dark"><span class="pulse-dot"></span>Computer Vision Data Annotation &amp; QA</span>
         <h1>Precision training data for <span>production vision AI</span></h1>
-        <p class="lead">Human Vision labels images and video with verified bounding boxes, vehicle classification, person attributes, face poses, LPR OCR, and Voxel51 FiftyOne QA — delivered clean in YOLO and COCO JSON.</p>
+        <p class="lead">Human Vision labels images and video with verified bounding boxes, vehicle classification, person attributes, face poses, LPR OCR, and post-annotation QA — delivered clean in YOLO and COCO JSON.</p>
         <div class="hero-ctas">
           <a href="services.html" class="btn">Explore Services →</a>
           <a href="#contact" class="btn btn-video-ghost">Get a free 200-image pilot</a>
         </div>
         <div class="video-hero-points">
-          <div>3-stage review + Voxel51 QA</div>
+          <div>3-stage review &amp; patch QA</div>
           <div>NDA &amp; zero data retention</div>
           <div>YOLO · COCO JSON · Pascal VOC</div>
         </div>
       </div>
-
-      <div class="video-live-pill" aria-hidden="true">
-        <span class="pulse-dot"></span>
-        <span>LIVE LABELED FEED · MULTI-OBJECT DETECTION &amp; TRACKING</span>
-      </div>
     </div>
   </section>
 
-  <!-- KPI STRIP -->
-  <div class="kpi-strip kpi-strip-clean">
+  <!-- KPI STRIP BLENDING ORGANICALLY OUT OF VIDEO FADE -->
+  <div class="kpi-strip kpi-strip-blend">
     <div class="wrap kpi-grid">
       <div class="kpi-card"><strong>99.6%</strong><span>Verified box &amp; QA accuracy</span></div>
-      <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → Voxel51 QA</span></div>
+      <div class="kpi-card"><strong>3-Stage</strong><span>Annotator → Reviewer → QA Audit</span></div>
       <div class="kpi-card"><strong>200 Free</strong><span>Sample pilot batch before scaling</span></div>
       <div class="kpi-card"><strong>4+ Formats</strong><span>YOLO · COCO JSON · VOC · CSV</span></div>
     </div>
@@ -171,13 +170,13 @@
 
         <a href="services.html#svc-qa-evaluation" class="cap-card">
           <div class="cap-thumb">
-            <img src="assets/services/06-qa-evaluation.jpg" alt="Voxel51 FiftyOne QA and model evaluation sample" loading="lazy">
-            <span class="cap-badge">VOXEL51 · FIFTYONE</span>
+            <img src="assets/services/06-qa-evaluation.jpg" alt="Post-annotation QA and model evaluation sample" loading="lazy">
+            <span class="cap-badge">PATCH QA · MODEL EVAL</span>
           </div>
           <div class="cap-body">
             <h3>QA &amp; Model Evaluation</h3>
-            <p>Post-annotation auditing in Voxel51 (FiftyOne) with patch-level GT vs prediction review, error triage, and mAP/IoU reports.</p>
-            <span class="cap-link">View Voxel51 patches →</span>
+            <p>Post-annotation auditing with patch-level ground truth vs prediction review, error triage, and mAP/IoU accuracy reports.</p>
+            <span class="cap-link">View QA patches →</span>
           </div>
         </a>
       </div>
@@ -194,7 +193,7 @@
     <div class="wrap hardware-showcase">
       <div class="hardware-frame">
         <img src="assets/studio-ai-camera.jpg" alt="Optical surveillance camera hardware">
-        <span class="hw-chip c1">VOXEL51 QA · VERIFIED</span>
+        <span class="hw-chip c1">3-STAGE QA · VERIFIED</span>
         <span class="hw-chip c2">NDA · ZERO RETENTION</span>
       </div>
       <div>
@@ -203,7 +202,7 @@
         <p class="optics-lead">Our team comes from live video monitoring operations. We understand the edge cases that break vision models in production: night IR glare, partial occlusion, motion blur, oblique plates, and crowded frames.</p>
         <ul class="why-list">
           <li><span class="num">01</span><div><h4>Domain expertise</h4><p>Annotators trained specifically on surveillance, traffic, ALPR, and retail camera scenarios.</p></div></li>
-          <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch goes through multi-stage review and Voxel51 auditing with accuracy metrics reported alongside delivery.</p></div></li>
+          <li><span class="num">02</span><div><h4>Quality before speed</h4><p>Every batch goes through multi-stage review and patch-level auditing with accuracy metrics reported alongside delivery.</p></div></li>
           <li><span class="num">03</span><div><h4>Fast and direct</h4><p>Rapid guideline iterations and 48-hour pilot turnaround. You communicate directly with the founder.</p></div></li>
           <li><span class="num">04</span><div><h4>Proven production delivery</h4><p>Actively delivering verified object detection datasets for a US-based AI video surveillance company.</p></div></li>
         </ul>
@@ -224,9 +223,9 @@
         <div class="step"><h3>Scope &amp; guidelines</h3><p>We review sample frames, align on class definitions, edge cases, occlusion rules, and export format.</p></div>
         <div class="step"><h3>Free 200-image pilot</h3><p>We label a sample batch, measure accuracy and throughput, and review edge cases together before production.</p></div>
         <div class="step"><h3>Annotate &amp; review</h3><p>Trained annotators label frames, senior reviewers inspect boxes and attributes, and rejected labels are reworked immediately.</p></div>
-        <div class="step"><h3>Voxel51 QA &amp; deliver</h3><p>Final patch-level QA in Voxel51 (FiftyOne) followed by clean YOLO, COCO JSON, or VOC delivery with an accuracy report.</p></div>
+        <div class="step"><h3>Final QA &amp; deliver</h3><p>Final patch-level QA audit followed by clean YOLO, COCO JSON, or VOC delivery with a batch accuracy report.</p></div>
       </div>
-      <div class="qa-note"><strong>Three-stage QA:</strong> Annotator → Senior Reviewer → Voxel51 FiftyOne Audit. Errors are caught and fixed before delivery, never after.</div>
+      <div class="qa-note"><strong>Three-stage QA:</strong> Annotator → Senior Reviewer → Final Patch QA Audit. Errors are caught and fixed before delivery, never after.</div>
     </div>
   </section>
 
@@ -241,7 +240,7 @@
       <div>
         <div class="tool-group">
           <h4>Annotation &amp; QA Platforms</h4>
-          <div class="tags"><span class="tag">CVAT</span><span class="tag">Label Studio</span><span class="tag">Voxel51 (FiftyOne)</span><span class="tag">Client In-House Tools</span></div>
+          <div class="tags"><span class="tag">CVAT</span><span class="tag">Label Studio</span><span class="tag">Patch QA Pipelines</span><span class="tag">Client In-House Tools</span></div>
         </div>
         <div class="tool-group">
           <h4>Export Formats</h4>
@@ -278,7 +277,7 @@
       <div class="pilot">
         <div>
           <h2>Evaluate our accuracy with a free 200-image pilot</h2>
-          <p>Share a sample batch and your labeling guide. We'll return verified labels with a Voxel51 QA summary so you can inspect our quality before committing.</p>
+          <p>Share a sample batch and your labeling guide. We'll return verified labels with a QA accuracy summary so you can inspect our quality before committing.</p>
         </div>
         <div class="nav-actions">
           <a href="services.html" class="btn">View Services</a>
@@ -317,7 +316,7 @@
               <option>Object &amp; person attributes</option>
               <option>Face data annotation</option>
               <option>LPR / License plate OCR</option>
-              <option>Voxel51 QA &amp; model evaluation</option>
+              <option>Post-annotation QA &amp; model evaluation</option>
               <option>Video tracking / Segmentation / Pose</option>
             </select>
           </div>
@@ -331,9 +330,9 @@
   <footer>
     <div class="wrap foot">
       <a href="#top" class="footer-logo-pill" aria-label="Human Vision">
-        <img src="human_vision_logo/day/human-vision-logo.svg" data-day-src="human_vision_logo/day/human-vision-logo.svg" data-night-src="human_vision_logo/night/human-vision-logo-night.svg" alt="Human Vision Logo">
+        <img src="human_vision_logo/day/human-vision-logo.svg" alt="Human Vision Logo">
       </a>
-      <span>Computer vision data annotation &amp; Voxel51 QA · Raipur, India</span>
+      <span>Computer vision data annotation &amp; QA · Raipur, India</span>
       <span>© 2026 Human Vision</span>
     </div>
   </footer>
