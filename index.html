@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=6">
+  <link rel="stylesheet" href="styles/main.css?v=8">
 </head>
 <body>
 
@@ -212,7 +212,7 @@
           <div class="hp-nav-list" id="why-quick-chips" role="group" aria-label="Inspect scene targets">
             <button type="button" class="hp-nav-item active" data-ent="floating_car">
               <span class="hp-nav-dot" style="background:#38bdf8"></span>
-              <span>Floating SUV</span>
+              <span>Expedition SUV</span>
             </button>
             <button type="button" class="hp-nav-item" data-ent="driver">
               <span class="hp-nav-dot" style="background:#10b981"></span>
@@ -236,8 +236,14 @@
         <!-- Top-Right Lighting Toggle & Subtle Hint -->
         <div class="hp-top-right">
           <div class="hp-light-tabs" role="group" aria-label="Showroom lighting">
-            <button type="button" class="hp-light-btn active" data-light="studio">Studio</button>
-            <button type="button" class="hp-light-btn" data-light="daylight">Noon</button>
+            <button type="button" class="hp-light-btn active" data-light="golden">Golden</button>
+            <button type="button" class="hp-light-btn" data-light="twilight">Twilight</button>
+            <button type="button" class="hp-light-btn" data-light="studio">Studio</button>
+          </div>
+          <div class="hp-speed-row" role="group" aria-label="Animation speed">
+            <button type="button" class="hp-speed-btn active" data-speed="cruise">Cruise</button>
+            <button type="button" class="hp-speed-btn" data-speed="fast">Fast</button>
+            <button type="button" class="hp-speed-btn" data-speed="hover">Float</button>
           </div>
           <div class="hp-micro-hint">Click any object · Drag to orbit</div>
         </div>
@@ -245,8 +251,8 @@
         <!-- Bottom High-Pass Swatch & Live Spec Strip -->
         <div class="hp-bottom-bar">
           <div class="hp-bottom-left">
-            <div class="hp-action-headline" id="hp-active-title">Toyota RAV4 · SUV</div>
-            <div class="hp-action-sub" id="hp-active-sub">Click the floating car to swing the door open &amp; inspect the driver outside</div>
+            <div class="hp-action-headline" id="hp-active-title">Expedition 4x4 · SUV</div>
+            <div class="hp-action-sub" id="hp-active-sub">Click the SUV to open the door &amp; step the driver outside</div>
           </div>
 
           <div class="hp-swatch-wrap">
@@ -403,6 +409,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/home.js?v=6"></script>
+  <script type="module" src="js/home.js?v=8"></script></script>
 </body>
 </html>
