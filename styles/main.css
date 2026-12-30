@@ -1919,3 +1919,203 @@ html[data-theme="dark"] .cap-more-strip {
   }
   .cap-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ==================== WHY HUMAN VISION — INTERACTIVE TRAFFIC ATTRIBUTE UI ==================== */
+.why-scene-shell {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  min-height: 460px;
+  background:
+    radial-gradient(circle at 52% 36%, rgba(14, 165, 233, 0.16) 0%, rgba(6, 26, 74, 0.72) 55%, rgba(2, 11, 34, 0.94) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(148, 197, 255, 0.18);
+  touch-action: none;
+}
+
+#why-scene-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#why-scene-canvas:active { cursor: grabbing; }
+
+.why-scene-topbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(3, 12, 36, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(8px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #e0f2fe;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.why-scene-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #38bdf8;
+}
+
+.why-scene-status .pulse-dot {
+  background: #34d399;
+}
+
+.why-scene-hint {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Floating Attribute Specification Popover (tracks clicked object!) */
+.why-spec-card {
+  position: absolute;
+  left: 14px;
+  top: 54px;
+  width: 248px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(4, 15, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  color: #f0f6ff;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, left 0.22s ease, top 0.22s ease;
+}
+
+.why-spec-card.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.why-spec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.why-spec-badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.why-spec-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 197, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.why-spec-close:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+.why-spec-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.why-spec-grid {
+  display: grid;
+  gap: 5px;
+}
+
+.why-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(148, 197, 255, 0.12);
+}
+
+.why-spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+.why-spec-row span { color: #94a3b8; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; }
+.why-spec-row strong { color: #f8fafc; font-weight: 600; text-align: right; font-size: 11px; }
+
+.why-spec-tip {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  color: #38bdf8;
+}
+
+/* Bottom Quick-Pick Object Bar */
+.why-quick-chips {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  z-index: 4;
+}
+
+.why-chip-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 197, 255, 0.26);
+  background: rgba(4, 15, 42, 0.82);
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.16s ease;
+}
+
+.why-chip-btn:hover { border-color: #38bdf8; color: #ffffff; }
+.why-chip-btn.active {
+  background: linear-gradient(135deg, #0055dd, #0ea5e9);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .why-scene-shell { min-height: 410px; aspect-ratio: 4 / 4.2; }
+  .why-scene-hint { display: none; }
+  .why-spec-card {
+    left: 10px !important;
+    right: 10px;
+    top: 46px !important;
+    width: auto;
+    padding: 10px 12px;
+  }
+}

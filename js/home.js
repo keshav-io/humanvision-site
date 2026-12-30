@@ -1,4 +1,5 @@
 import { initNavigation, initLogoIntro } from './common.js';
+import { initWhyScene } from './why-scene.js';
 
 function initHeroVideo() {
   const vid = document.getElementById('hero-bg-video');
@@ -15,4 +16,5 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initNavigation(); } catch (e) {}
   try { initLogoIntro(); } catch (e) {}
   try { initHeroVideo(); } catch (e) {}
+  try { initWhyScene(); } catch (e) {}
 });

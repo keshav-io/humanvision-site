@@ -191,10 +191,20 @@
   <!-- WHY HUMAN VISION -->
   <section id="why-us" class="optics-band">
     <div class="wrap hardware-showcase">
-      <div class="hardware-frame">
-        <img src="assets/studio-ai-camera.jpg" alt="Optical surveillance camera hardware">
-        <span class="hw-chip c1">3-STAGE QA · VERIFIED</span>
-        <span class="hw-chip c2">NDA · ZERO RETENTION</span>
+      <div class="why-scene-shell" id="why-scene-shell">
+        <canvas id="why-scene-canvas" aria-label="Interactive traffic environment with clickable vehicles, floating SUV with driver inside, pedestrian, and traffic signal"></canvas>
+        <div class="why-scene-topbar">
+          <span class="why-scene-status"><span class="pulse-dot"></span>CLICK ANY OBJECT TO INSPECT ATTRIBUTES</span>
+          <span class="why-scene-hint">Click floating SUV to exit driver</span>
+        </div>
+        <div id="why-spec-card" class="why-spec-card" role="status" aria-live="polite"></div>
+        <div class="why-quick-chips" id="why-quick-chips" role="group" aria-label="Inspect objects">
+          <button type="button" class="why-chip-btn active" data-ent="floating_car">Floating SUV</button>
+          <button type="button" class="why-chip-btn" data-ent="driver">Driver</button>
+          <button type="button" class="why-chip-btn" data-ent="pedestrian">Pedestrian</button>
+          <button type="button" class="why-chip-btn" data-ent="sedan">Red Sedan</button>
+          <button type="button" class="why-chip-btn" data-ent="signal">Traffic Signal</button>
+        </div>
       </div>
       <div>
         <span class="eyebrow dark"><span class="pulse-dot"></span>Why Human Vision</span>
